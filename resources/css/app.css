@@ -1,0 +1,80 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+/* ========================================
+   1. Identité visuelle de la plateforme
+======================================== */
+
+:root {
+    --primary: #00a8e8;
+    --primary-dark: #008ec4;
+    --primary-light: #eaf8fd;
+
+    --white: #ffffff;
+    --text: #17212b;
+    --muted: #64748b;
+
+    --border: #e5edf2;
+    --background: #f8fbfd;
+
+    --container: 1180px;
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+
+    --shadow-sm: 0 8px 25px rgba(20, 70, 90, 0.06);
+    --shadow-md: 0 20px 50px rgba(20, 70, 90, 0.10);
+}
+
+/* ========================================
+   2. Correspondances avec Tailwind CSS 4
+======================================== */
+
+@theme inline {
+    --color-primary: var(--primary);
+    --color-primary-dark: var(--primary-dark);
+    --color-primary-light: var(--primary-light);
+
+    --color-text: var(--text);
+    --color-muted: var(--muted);
+    --color-border: var(--border);
+    --color-background: var(--background);
+
+    --font-sans: 'Inter', sans-serif;
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+
+    --shadow-sm: 0 8px 25px rgba(20, 70, 90, 0.06);
+    --shadow-md: 0 20px 50px rgba(20, 70, 90, 0.10);
+}
+
+/* ========================================
+   3. Styles globaux
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+/* ========================================
+   4. Utilitaires globaux
+======================================== */
+
+[x-cloak] {
+    display: none !important;
+}
