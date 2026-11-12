@@ -19,14 +19,31 @@ use App\Http\Controllers\Coach\Report;
 use App\Http\Controllers\Coach\FollowUpController;
 use App\Http\Controllers\Coach\CoachingActionController;
 
-// Accueil et pages publiques
+/*
+|--------------------------------------------------------------------------
+| Pages publiques GEL Sud Bénin
+|--------------------------------------------------------------------------
+*/
+
+// Accueil
 Route::view('/', 'pages.home')->name('home');
 
-Route::view('/guide-du-beneficiaire', 'pages.guide')
-    ->name('guide');
+// Nos domaines d'intervention
+Route::view('/domaines', 'pages.domaines')
+    ->name('domaines');
 
-Route::view('/nos-accompagnements', 'pages.accompagnements')
-    ->name('accompagnements');
+// Notre démarche d'accompagnement
+Route::view('/demarche', 'pages.demarche')
+    ->name('demarche');
+
+// Questions fréquentes
+Route::view('/faq', 'pages.faq')
+    ->name('faq');
+
+// Contact
+Route::view('/contact', 'pages.contact')
+    ->name('contact');
+    
 
 // Informations initiales du bénéficiaire
 Route::view('/demarrer', 'pages.beneficiary.information')
@@ -87,6 +104,8 @@ Route::get(
     [PrimoEntrepreneurController::class, 'showResults']
 )->whereNumber('result')
  ->name('diagnostic.primo.results');
+
+
 
 Route::get(
     '/diagnostic/entrepreneur-360',

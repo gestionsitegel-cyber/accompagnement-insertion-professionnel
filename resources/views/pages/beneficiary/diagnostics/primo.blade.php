@@ -48,9 +48,11 @@
         @endif
 
         <a
-            href="{{ route('diagnostic.primo.results', [
-                'result' => data_get($result, 'id')
-            ]) }}"
+            href="{{ 
+                route('diagnostic.primo.results', [
+                    'result' => data_get($result, 'id')
+                ]);
+            }}"
             class="mt-6 inline-flex items-center justify-center rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800"
         >
             Consulter mes résultats

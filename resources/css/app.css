@@ -1,22 +1,23 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-@import 'tailwindcss';
 
-/* ========================================
-   1. Identité visuelle de la plateforme
-======================================== */
+@import "tailwindcss";
+
+/* =========================================
+   1. IDENTITÉ VISUELLE — GEL SUD BÉNIN
+========================================= */
 
 :root {
-    --primary: #00a8e8;
-    --primary-dark: #008ec4;
-    --primary-light: #eaf8fd;
+    --primary: #00A8E8;
+    --primary-dark: #008EC4;
+    --primary-light: #EAF8FD;
 
-    --white: #ffffff;
-    --text: #17212b;
-    --muted: #64748b;
+    --white: #FFFFFF;
+    --text: #17212B;
+    --muted: #64748B;
 
-    --border: #e5edf2;
-    --background: #f8fbfd;
+    --border: #E5EDF2;
+    --background: #F8FBFD;
 
     --container: 1180px;
 
@@ -28,15 +29,19 @@
     --shadow-md: 0 20px 50px rgba(20, 70, 90, 0.10);
 }
 
-/* ========================================
-   2. Correspondances avec Tailwind CSS 4
-======================================== */
+/* =========================================
+   2. CORRESPONDANCES AVEC TAILWIND CSS 4
+========================================= */
 
 @theme inline {
     --color-primary: var(--primary);
     --color-primary-dark: var(--primary-dark);
     --color-primary-light: var(--primary-light);
 
+    --color-success: var(--primary);
+    --color-success-light: var(--primary-light);
+
+    --color-white: var(--white);
     --color-text: var(--text);
     --color-muted: var(--muted);
     --color-border: var(--border);
@@ -52,29 +57,90 @@
     --shadow-md: 0 20px 50px rgba(20, 70, 90, 0.10);
 }
 
-/* ========================================
-   3. Styles globaux
-======================================== */
+/* =========================================
+   3. STYLES DE BASE
+========================================= */
 
-* {
-    box-sizing: border-box;
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--white);
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+        display: block;
+        max-width: 100%;
+    }
+
+    img,
+    video {
+        height: auto;
+    }
+
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    ::selection {
+        color: var(--white);
+        background-color: var(--primary);
+    }
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    color: var(--text);
-    background: var(--white);
-    line-height: 1.6;
-}
-
-/* ========================================
-   4. Utilitaires globaux
-======================================== */
+/* =========================================
+   4. ACCESSIBILITÉ
+========================================= */
 
 [x-cloak] {
     display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   5. RESPECT DES PRÉFÉRENCES UTILISATEUR
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

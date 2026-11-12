@@ -8,7 +8,7 @@
     <meta name="description"
           content="Une plateforme d'accompagnement professionnel et d'insertion proposée par GEL Sud Bénin.">
 
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#071E50">
 
     <title>@yield('title', 'Mon parcours professionnel')</title>
 

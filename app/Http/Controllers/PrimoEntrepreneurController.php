@@ -770,5 +770,56 @@ public function saveAndExit(Request $request)
 
 
 
+
+
+    /**
+ * Affiche les résultats détaillés du diagnostic Primo-Entrepreneur.
+ */
+public function showResults(int $result)
+{
+    $beneficiaryId = session('beneficiary_id');
+
+    abort_if(
+        !$beneficiaryId,
+        403,
+        'Aucun dossier bénéficiaire actif.'
+    );
+
+    $journeyResult = JourneyResult::query()
+        ->with([
+            'journey.beneficiary',
+            'resultRule',
+            'questionnaireSession',
+        ])
+        ->where('id', $result)
+        ->whereNotNull('questionnaire_session_id')
+        ->whereHas('journey', function ($query) use ($beneficiaryId) {
+            $query
+                ->where('beneficiary_id', $beneficiaryId)
+                ->where('journey_type', 'primo_entrepreneur')
+                ->where('status', Journey::STATUS_COMPLETED);
+        })
+        ->firstOrFail();
+
+    $journey = $journeyResult->journey;
+
+    // Pourcentage déjà calculé et enregistré lors du diagnostic.
+    $percentage = data_get(
+        $journeyResult->details,
+        'percentage'
+    );
+
+    return view(
+        'pages.beneficiary.diagnostics.primo-results',
+        [
+            'journey' => $journey,
+            'result' => $journeyResult,
+            'percentage' => $percentage,
+        ]
+    );
+}
+
+
+
     
 }

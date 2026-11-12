@@ -1,0 +1,134 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================
+   1. IDENTITÉ VISUELLE — GEL SUD BÉNIN
+========================================= */
+
+@theme {
+    /* Couleurs principales */
+    --color-primary: #071E50;
+    --color-primary-dark: #041638;
+    --color-primary-light: #EAF0FA;
+
+    /* Couleurs secondaires */
+    --color-accent: #FFD000;
+    --color-accent-dark: #E9B900;
+
+    /* Couleurs fonctionnelles sans vert */
+    --color-success: #071E50;
+    --color-success-light: #EAF0FA;
+
+    /* Couleurs neutres */
+    --color-white: #FFFFFF;
+    --color-text: #17233B;
+    --color-muted: #68758B;
+    --color-border: #E4E9F1;
+    --color-background: #F5F7FB;
+    --color-surface: #FFFFFF;
+
+    /* Typographies */
+    --font-sans: "Inter", sans-serif;
+    --font-display: "Barlow Condensed", sans-serif;
+
+    /* Arrondis */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+
+    /* Ombres */
+    --shadow-brand-sm: 0 5px 18px rgb(7 30 80 / 6%);
+    --shadow-brand-md: 0 15px 40px rgb(7 30 80 / 10%);
+    --shadow-brand-lg: 0 25px 60px rgb(7 30 80 / 15%);
+}
+
+/* =========================================
+   2. STYLES DE BASE
+========================================= */
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--color-white);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+        display: block;
+        max-width: 100%;
+    }
+
+    img,
+    video {
+        height: auto;
+    }
+
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    ::selection {
+        color: var(--color-primary);
+        background-color: var(--color-accent);
+    }
+}
+
+/* =========================================
+   3. ACCESSIBILITÉ
+========================================= */
+
+[x-cloak] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   4. RESPECT DES PRÉFÉRENCES UTILISATEUR
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
