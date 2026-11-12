@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\AdministrativeDossierController;
 use App\Http\Controllers\Coach\Report;
 use App\Http\Controllers\Coach\FollowUpController;
 use App\Http\Controllers\Coach\CoachingActionController;
+use App\Http\Controllers\ContactController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,7 +44,9 @@ Route::view('/faq', 'pages.faq')
 // Contact
 Route::view('/contact', 'pages.contact')
     ->name('contact');
-    
+
+Route::post('/contact', [ContactController::class, 'send'])
+    ->name('contact.send');
 
 // Informations initiales du bénéficiaire
 Route::view('/demarrer', 'pages.beneficiary.information')
