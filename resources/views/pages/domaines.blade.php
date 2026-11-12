@@ -549,68 +549,75 @@
 
 
 
+
 {{-- =========================================
      7. CTA FINAL
+     GEL SUD BÉNIN
 ========================================= --}}
 
-<section class="bg-background px-6 py-20 sm:px-8 sm:py-24">
+<section class="bg-background px-5 py-16 sm:px-8 sm:py-20">
 
-    <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] shadow-xl">
+    <div class="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-primary-dark px-7 py-14 text-white shadow-md sm:px-12 sm:py-16 lg:px-16">
 
         {{-- Image de fond --}}
-        <div class="absolute inset-0">
-            <img
-                src="{{ asset('images/cta_domaines_background.png') }}"
-                alt=""
-                class="h-full w-full object-cover object-center"
-            >
+        <div
+            class="absolute inset-0 -z-20 bg-cover bg-center"
+            style="background-image: url('{{ asset('images/cta_domaines_background.png') }}');"
+            aria-hidden="true">
         </div>
 
-        {{-- Overlay pour la lisibilité --}}
-        <div class="absolute inset-0 bg-primary-dark/85"></div>
+        {{-- Overlay bleu horizontal --}}
+        <div
+            class="absolute inset-0 -z-10"
+            style="background: linear-gradient(
+                90deg,
+                rgba(0, 65, 95, 0.96) 0%,
+                rgba(0, 75, 110, 0.91) 40%,
+                rgba(0, 75, 110, 0.65) 70%,
+                rgba(0, 55, 85, 0.30) 100%
+            );"
+            aria-hidden="true">
+        </div>
 
-        {{-- Dégradé supplémentaire --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-primary-dark/90 via-primary-dark/75 to-primary/50"></div>
+        {{-- Décorations discrètes --}}
+        <div class="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[35px] border-white/10"></div>
 
-        {{-- Décorations --}}
-        <div class="absolute -right-20 -top-28 h-72 w-72 rounded-full border-[35px] border-white/10"></div>
-        <div class="absolute -bottom-36 -left-20 h-80 w-80 rounded-full border-[35px] border-white/10"></div>
+        <div class="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full border-[35px] border-primary/15"></div>
 
         {{-- Contenu --}}
-        <div class="relative mx-auto max-w-3xl px-7 py-14 text-center text-white sm:px-14 sm:py-20">
+        <div class="relative z-10 max-w-2xl">
 
-            <p class="text-sm font-black uppercase tracking-[0.2em] text-primary-light">
+            <p class="text-sm font-bold uppercase tracking-[0.2em] text-primary-light">
                 Votre prochain pas
             </p>
 
-            <h2 class="mt-5 text-3xl font-black leading-tight sm:text-5xl">
+            <h2 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
                 Votre situation est unique. Votre parcours doit l'être aussi.
             </h2>
 
-            <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/90">
+            <p class="mt-6 max-w-xl text-base leading-8 text-white/90 sm:text-lg">
                 Présentez-nous votre situation et vos objectifs.
                 Nous vous aiderons à identifier le parcours correspondant
                 à vos besoins.
             </p>
 
-            <div class="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+            {{-- Bouton principal --}}
+            <a
+                href="{{ route('beneficiary.information') }}"
+                class="group mt-8 inline-flex items-center justify-center gap-3 rounded-lg bg-primary px-8 py-4 font-bold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary-dark"
+            >
+                Démarrer mon parcours
 
-                <a href="{{ route('beneficiary.information') }}"
-                   class="group inline-flex items-center justify-center gap-3 rounded-xl bg-primary px-8 py-4 font-bold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary-dark">
-
-                    Démarrer mon parcours
-                    <span class="transition-transform group-hover:translate-x-1">→</span>
-
-                </a>
-
-                <a href="{{ route('contact') }}"
-                   class="inline-flex items-center justify-center rounded-xl border border-white/50 px-8 py-4 font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-white/15">
-
-                    Nous contacter
-
-                </a>
-
-            </div>
+                <svg
+                    class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
 
         </div>
 
