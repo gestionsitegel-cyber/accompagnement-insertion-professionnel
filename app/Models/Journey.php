@@ -6,10 +6,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Journey extends Model
 {
     use HasFactory;
+
+    public const STATUS_DRAFT = 'draft';
+    public const STATUS_IN_PROGRESS = 'in_progress';
+    public const STATUS_ABANDONED = 'abandoned';
+    public const STATUS_COMPLETED = 'completed';
+
+    public const TYPE_PENDING_ORIENTATION = 'pending_orientation';
 
     protected $fillable = [
         'beneficiary_id',
@@ -37,6 +45,14 @@ class Journey extends Model
     public function beneficiary(): BelongsTo
     {
         return $this->belongsTo(Beneficiary::class);
+    }
+
+    /**
+     * Dossier administratif associé à ce parcours.
+     */
+    public function administrativeDossier(): HasOne
+    {
+        return $this->hasOne(AdministrativeDossier::class);
     }
 
     /**
@@ -82,9 +98,7 @@ class Journey extends Model
      */
     public function questionnaireSessions(): HasMany
     {
-        return $this->hasMany(
-            QuestionnaireSession::class
-        );
+        return $this->hasMany(QuestionnaireSession::class);
     }
 
     /**
@@ -125,5 +139,72 @@ class Journey extends Model
     public function followUps(): HasMany
     {
         return $this->hasMany(FollowUp::class);
+    }
+
+    /**
+     * Vérifie si le parcours peut être repris.
+     */
+    public function isResumable(): bool
+    {
+        return in_array($this->status, [
+            self::STATUS_DRAFT,
+            self::STATUS_IN_PROGRESS,
+            self::STATUS_ABANDONED,
+        ], true);
+    }
+
+    /**
+     * Vérifie si le parcours est terminé.
+     */
+    public function isCompleted(): bool
+    {
+        return $this->status === self::STATUS_COMPLETED;
+    }
+
+    /**
+     * Vérifie si le parcours attend encore l'orientation.
+     */
+    public function isPendingOrientation(): bool
+    {
+        return $this->journey_type === self::TYPE_PENDING_ORIENTATION;
+    }
+
+    /**
+     * Vérifie si le parcours peut être modifié.
+     */
+    public function isEditable(): bool
+    {
+        return $this->isResumable();
+    }
+
+    /**
+     * Réactive un parcours abandonné.
+     */
+    public function resume(): bool
+    {
+        if ($this->status === self::STATUS_ABANDONED) {
+            return $this->update([
+                'status' => self::STATUS_IN_PROGRESS,
+            ]);
+        }
+
+        return $this->isResumable();
+    }
+
+    /**
+     * Abandonne explicitement un parcours non terminé.
+     */
+    public function abandon(): bool
+    {
+        if (! in_array($this->status, [
+            self::STATUS_DRAFT,
+            self::STATUS_IN_PROGRESS,
+        ], true)) {
+            return false;
+        }
+
+        return $this->update([
+            'status' => self::STATUS_ABANDONED,
+        ]);
     }
 }

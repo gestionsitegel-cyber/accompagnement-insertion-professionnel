@@ -68,4 +68,12 @@ class Answer extends Model
             'question_option_id'
         );
     }
+
+    /**
+     * Alias de la relation questionOption.
+     */
+    public function option(): BelongsTo
+    {
+        return $this->questionOption();
+    }
 }

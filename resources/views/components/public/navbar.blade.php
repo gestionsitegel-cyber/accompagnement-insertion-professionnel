@@ -118,7 +118,7 @@
 
             {{-- Bouton principal --}}
             <a
-                href="{{ route('home') }}#diagnostics"
+                href="{{ route('beneficiary.information') }}"
                 class="mt-2 inline-flex w-full items-center justify-center whitespace-nowrap rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-primary-dark lg:mt-0 lg:ml-1 lg:w-auto lg:px-3 lg:py-2 xl:ml-2 xl:px-4"
                 @click="open = false"
             >

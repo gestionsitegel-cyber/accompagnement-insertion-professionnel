@@ -7,9 +7,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
+    'reference',
     'first_name',
     'last_name',
     'phone',
@@ -33,11 +35,11 @@ class Beneficiary extends Model
     }
 
     /**
-     * Les entreprises associées au bénéficiaire.
+     * L'unique entreprise du bénéficiaire.
      */
-    public function enterprises(): HasMany
+    public function entreprise(): HasOne
     {
-        return $this->hasMany(Enterprise::class);
+        return $this->hasOne(Entreprise::class);
     }
 
     /**

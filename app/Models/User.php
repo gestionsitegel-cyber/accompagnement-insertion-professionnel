@@ -38,6 +38,12 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
+    // Méthode utilitaire pour vérifier un rôle facilement
+    public function hasRole(string $code): bool
+    {
+        return $this->roles()->where('code', $code)->exists();
+    }
+
     /**
      * Les documents téléversés par cet utilisateur.
      */
@@ -163,3 +169,11 @@ class User extends Authenticatable
         ];
     }
 }
+
+
+
+
+
+
+
+

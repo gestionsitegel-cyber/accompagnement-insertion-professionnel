@@ -11,6 +11,8 @@ return new class extends Migration
         Schema::create('beneficiaries', function (Blueprint $table) {
             $table->id();
 
+            $table->string('reference', 30)->nullable()->unique();
+
             $table->string('first_name');
             $table->string('last_name');
 

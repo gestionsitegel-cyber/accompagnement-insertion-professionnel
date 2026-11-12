@@ -10,13 +10,9 @@ class JourneyResult extends Model
 {
     use HasFactory;
 
-    /**
-     * Attributs pouvant être assignés en masse.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'journey_id',
+        'questionnaire_session_id',
         'result_rule_id',
         'result_code',
         'result_label',
@@ -28,23 +24,15 @@ class JourneyResult extends Model
         'generated_at',
     ];
 
-    /**
-     * Conversion des attributs.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'journey_id' => 'integer',
+            'questionnaire_session_id' => 'integer',
             'result_rule_id' => 'integer',
-
             'score' => 'decimal:4',
-
             'details' => 'array',
-
             'generated_at' => 'datetime',
-
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];
@@ -55,10 +43,15 @@ class JourneyResult extends Model
      */
     public function journey(): BelongsTo
     {
-        return $this->belongsTo(
-            Journey::class,
-            'journey_id'
-        );
+        return $this->belongsTo(Journey::class);
+    }
+
+    /**
+     * Session de questionnaire ayant produit le résultat.
+     */
+    public function questionnaireSession(): BelongsTo
+    {
+        return $this->belongsTo(QuestionnaireSession::class);
     }
 
     /**
@@ -66,10 +59,6 @@ class JourneyResult extends Model
      */
     public function resultRule(): BelongsTo
     {
-        return $this->belongsTo(
-            ResultRule::class,
-            'result_rule_id'
-        );
+        return $this->belongsTo(ResultRule::class);
     }
 }
-

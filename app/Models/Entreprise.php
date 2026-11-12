@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Enterprise extends Model
+class Entreprise extends Model
 {
     use HasFactory, SoftDeletes;
 
@@ -50,16 +50,12 @@ class Enterprise extends Model
     {
         return [
             'creation_year' => 'integer',
-
             'employee_count' => 'integer',
             'women_count' => 'integer',
             'young_count' => 'integer',
-
             'annual_revenue' => 'decimal:2',
-
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
-
             'beneficiary_id' => 'integer',
         ];
     }
@@ -73,5 +69,13 @@ class Enterprise extends Model
             Beneficiary::class,
             'beneficiary_id'
         );
+    }
+
+    /**
+     * Vérifie si l'entreprise est rattachée à un bénéficiaire.
+     */
+    public function hasBeneficiary(): bool
+    {
+        return $this->beneficiary_id !== null;
     }
 }

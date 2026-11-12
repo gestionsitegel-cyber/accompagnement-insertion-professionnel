@@ -10,6 +10,10 @@ class CoachAssignment extends Model
 {
     use HasFactory;
 
+    public const STATUS_ACTIVE = 'active';
+    public const STATUS_COMPLETED = 'completed';
+    public const STATUS_CANCELLED = 'cancelled';
+
     protected $fillable = [
         'coach_id',
         'beneficiary_id',
@@ -56,5 +60,43 @@ class CoachAssignment extends Model
             User::class,
             'assigned_by'
         );
+    }
+
+    /**
+     * Vérifie si l'affectation est active.
+     */
+    public function isActive(): bool
+    {
+        return $this->status === self::STATUS_ACTIVE;
+    }
+
+    /**
+     * Termine une affectation active.
+     */
+    public function complete(): bool
+    {
+        if (! $this->isActive()) {
+            return false;
+        }
+
+        return $this->update([
+            'status' => self::STATUS_COMPLETED,
+            'ended_at' => now(),
+        ]);
+    }
+
+    /**
+     * Annule une affectation active.
+     */
+    public function cancel(): bool
+    {
+        if (! $this->isActive()) {
+            return false;
+        }
+
+        return $this->update([
+            'status' => self::STATUS_CANCELLED,
+            'ended_at' => now(),
+        ]);
     }
 }

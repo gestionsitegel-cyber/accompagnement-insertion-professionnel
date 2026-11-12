@@ -43,11 +43,11 @@
                 </x-ui.button>
 
                 <x-ui.button
-                    href="{{ route('accompagnements') }}"
+                    href="{{ route('beneficiary.resume.form') }}"
                     variant="outline"
                     size="lg"
                 >
-                    Découvrir les accompagnements
+                    Déjà inscrit ?
                 </x-ui.button>
             </div>
 
