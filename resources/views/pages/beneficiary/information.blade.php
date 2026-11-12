@@ -1,272 +1,415 @@
-
 @extends('layouts.public')
 
 @section('title', 'Informations du bénéficiaire')
 
 @section('content')
-<div class="mx-auto max-w-2xl px-4 py-12">
 
-    <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-700">
-        Votre parcours
-    </p>
+{{-- =========================================
+     INFORMATIONS DU BÉNÉFICIAIRE
+     IDENTITÉ VISUELLE GEL SUD BÉNIN
+========================================= --}}
 
-    <h1 class="mb-3 text-3xl font-bold text-gray-900">
-        Commençons votre parcours
-    </h1>
+<section class="relative isolate min-h-[calc(100vh-80px)] overflow-hidden bg-background px-4 py-5 sm:px-6 sm:py-7">
 
-    <p class="mb-8 leading-relaxed text-gray-600">
-        Quelques informations nous permettront de créer votre dossier
-        et de vous orienter vers l’accompagnement adapté à vos besoins.
-    </p>
+    {{-- Décorations --}}
+    <div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-primary-light/60 blur-3xl"></div>
 
-    <form
-        id="beneficiary-information-form"
-        class="space-y-8"
-        novalidate
-    >
-        @csrf
+    <div class="pointer-events-none absolute -bottom-32 -left-32 -z-10 h-80 w-80 rounded-full bg-primary-light/40 blur-3xl"></div>
 
-        {{-- Progression --}}
-        <div class="mb-8">
-            <div class="mb-3 flex items-center justify-between gap-3">
-                <span id="step-counter" class="text-sm font-semibold text-blue-700">
-                    Étape 1 sur 3
-                </span>
+    <div class="mx-auto max-w-3xl">
 
-                <span id="step-percentage" class="text-sm text-gray-500">
-                    33 %
-                </span>
-            </div>
+        {{-- =========================================
+             INTRODUCTION
+        ========================================== --}}
 
-            <div
-                class="h-2 overflow-hidden rounded-full bg-gray-200"
-                role="progressbar"
-                aria-label="Progression du formulaire"
-                aria-valuemin="1"
-                aria-valuemax="3"
-                aria-valuenow="1"
-                id="progress-container"
+        <div class="mb-5 text-center">
+
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary-dark">
+                Votre accompagnement commence ici
+            </p>
+
+            <h1 class="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-text sm:text-3xl lg:text-4xl">
+                Commençons votre parcours
+            </h1>
+
+            <p class="mx-auto mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">
+                Quelques informations nous permettront de créer votre dossier
+                et de vous orienter vers l’accompagnement adapté à vos besoins.
+            </p>
+
+        </div>
+
+        {{-- =========================================
+             FORMULAIRE
+        ========================================== --}}
+
+        <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-md">
+
+            <div class="h-1 w-full bg-primary"></div>
+
+            <form
+                id="beneficiary-information-form"
+                class="space-y-5 p-4 sm:p-6 lg:p-7"
+                novalidate
             >
+                @csrf
+
+                {{-- =========================================
+                     PROGRESSION
+                ========================================== --}}
+
+                <div class="rounded-xl border border-border bg-background p-3 sm:p-4">
+
+                    <div class="mb-2 flex items-center justify-between gap-3">
+
+                        <span id="step-counter" class="text-xs font-bold text-primary-dark sm:text-sm">
+                            Étape 1 sur 3
+                        </span>
+
+                        <span id="step-percentage" class="text-xs font-semibold text-muted sm:text-sm">
+                            33 %
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="h-1.5 overflow-hidden rounded-full bg-border"
+                        role="progressbar"
+                        aria-label="Progression du formulaire"
+                        aria-valuemin="1"
+                        aria-valuemax="3"
+                        aria-valuenow="1"
+                        id="progress-container"
+                    >
+                        <div
+                            id="progress-bar"
+                            class="h-full rounded-full bg-primary transition-all duration-300"
+                            style="width: 33.333%"
+                        ></div>
+                    </div>
+
+                    <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+
+                        <div id="step-label-1" class="font-bold text-primary-dark">
+                            Identité
+                        </div>
+
+                        <div id="step-label-2" class="text-slate-400">
+                            Contact
+                        </div>
+
+                        <div id="step-label-3" class="text-slate-400">
+                            Vos besoins
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {{-- =========================================
+                     ÉTAPE 1 : IDENTITÉ
+                ========================================== --}}
+
+                <section data-step="1" aria-labelledby="step-title-1">
+
+                    <div class="mb-4">
+
+                        <span class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-light text-xs font-extrabold text-primary-dark">
+                            01
+                        </span>
+
+                        <h2
+                            id="step-title-1"
+                            tabindex="-1"
+                            class="mb-1 text-lg font-extrabold tracking-tight text-text sm:text-xl"
+                        >
+                            Faisons connaissance
+                        </h2>
+
+                        <p class="text-sm leading-6 text-muted">
+                            Commençons par les informations qui permettront
+                            d’identifier votre dossier.
+                        </p>
+
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+
+                        <div>
+
+                            <label for="last_name" class="mb-1.5 block text-sm font-bold text-text">
+                                Nom <span class="text-red-500">*</span>
+                            </label>
+
+                            <input
+                                id="last_name"
+                                name="last_name"
+                                type="text"
+                                required
+                                maxlength="100"
+                                autocomplete="family-name"
+                                placeholder="Votre nom de famille"
+                                class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                            >
+
+                        </div>
+
+                        <div>
+
+                            <label for="first_name" class="mb-1.5 block text-sm font-bold text-text">
+                                Prénoms <span class="text-red-500">*</span>
+                            </label>
+
+                            <input
+                                id="first_name"
+                                name="first_name"
+                                type="text"
+                                required
+                                maxlength="150"
+                                autocomplete="given-name"
+                                placeholder="Votre ou vos prénoms"
+                                class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                {{-- =========================================
+                     ÉTAPE 2 : CONTACT
+                ========================================== --}}
+
+                <section data-step="2" aria-labelledby="step-title-2" hidden>
+
+                    <div class="mb-4">
+
+                        <span class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-light text-xs font-extrabold text-primary-dark">
+                            02
+                        </span>
+
+                        <h2
+                            id="step-title-2"
+                            tabindex="-1"
+                            class="mb-1 text-lg font-extrabold tracking-tight text-text sm:text-xl"
+                        >
+                            Comment vous contacter ?
+                        </h2>
+
+                        <p class="text-sm leading-6 text-muted">
+                            Ces informations nous aideront à vous contacter
+                            au sujet de votre parcours.
+                        </p>
+
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+
+                        <div>
+
+                            <label for="phone" class="mb-1.5 block text-sm font-bold text-text">
+                                Téléphone / WhatsApp <span class="text-red-500">*</span>
+                            </label>
+
+                            <input
+                                id="phone"
+                                name="phone"
+                                type="tel"
+                                required
+                                maxlength="30"
+                                autocomplete="tel"
+                                placeholder="Votre numéro de téléphone"
+                                class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                            >
+
+                        </div>
+
+                        <div>
+
+                            <label for="email" class="mb-1.5 block text-sm font-bold text-text">
+                                Adresse e-mail
+                            </label>
+
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                maxlength="255"
+                                autocomplete="email"
+                                placeholder="exemple@domaine.com"
+                                class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                            >
+
+                            <p class="mt-1 text-xs text-muted">
+                                Facultatif.
+                            </p>
+
+                        </div>
+
+                        <div class="sm:col-span-2">
+
+                            <label for="city" class="mb-1.5 block text-sm font-bold text-text">
+                                Ville / Commune
+                            </label>
+
+                            <input
+                                id="city"
+                                name="city"
+                                type="text"
+                                maxlength="255"
+                                autocomplete="address-level2"
+                                placeholder="Votre ville ou commune"
+                                class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                            >
+
+                            <p class="mt-1 text-xs text-muted">
+                                Facultatif.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                {{-- =========================================
+                     ÉTAPE 3 : BESOINS
+                ========================================== --}}
+
+                <section data-step="3" aria-labelledby="step-title-3" hidden>
+
+                    <div class="mb-4">
+
+                        <span class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-light text-xs font-extrabold text-primary-dark">
+                            03
+                        </span>
+
+                        <h2
+                            id="step-title-3"
+                            tabindex="-1"
+                            class="mb-1 text-lg font-extrabold tracking-tight text-text sm:text-xl"
+                        >
+                            Parlez-nous de vos besoins
+                        </h2>
+
+                        <p class="text-sm leading-6 text-muted">
+                            Expliquez-nous ce que vous recherchez afin de mieux
+                            préparer votre orientation.
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <label for="need" class="mb-1.5 block text-sm font-bold text-text">
+                            Quels sont vos besoins et vos objectifs ?
+                        </label>
+
+                        <textarea
+                            id="need"
+                            name="need"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Ex. : trouver un emploi, renforcer mes compétences, créer une entreprise ou développer mon activité..."
+                            class="w-full resize-y rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                        ></textarea>
+
+                        <div class="mt-1.5 flex justify-between gap-3 text-xs text-muted">
+
+                            <span>Facultatif</span>
+
+                            <span id="need-counter">0 / 1000</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4 flex gap-3 rounded-xl border border-primary/15 bg-primary-light/60 p-3">
+
+                        <span class="mt-0.5 shrink-0 text-primary-dark" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 16v-4"/>
+                                <path d="M12 8h.01"/>
+                            </svg>
+                        </span>
+
+                        <p class="text-xs leading-6 text-primary-dark sm:text-sm">
+                            Après validation, votre dossier sera créé et vous
+                            pourrez poursuivre avec le questionnaire d’orientation.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                {{-- =========================================
+                     MESSAGES
+                ========================================== --}}
+
                 <div
-                    id="progress-bar"
-                    class="h-full rounded-full bg-blue-700 transition-all duration-300"
-                    style="width: 33.333%"
+                    id="form-message"
+                    role="alert"
+                    aria-live="polite"
+                    class="hidden rounded-xl border px-4 py-3 text-sm leading-6"
                 ></div>
-            </div>
 
-            <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
-                <div id="step-label-1" class="font-semibold text-blue-700">
-                    Identité
+                {{-- =========================================
+                     NAVIGATION
+                ========================================== --}}
+
+                <div class="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:justify-between">
+
+                    <button
+                        type="button"
+                        id="previous-button"
+                        class="hidden w-full items-center justify-center rounded-xl border border-border bg-white px-6 py-3 text-sm font-bold text-muted transition hover:border-primary hover:bg-background hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/10 sm:w-auto"
+                    >
+                        <span aria-hidden="true" class="mr-2">←</span>
+                        Précédent
+                    </button>
+
+                    <button
+                        type="button"
+                        id="next-button"
+                        class="flex w-full items-center justify-center rounded-xl bg-primary px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/20 sm:ml-auto sm:w-auto"
+                    >
+                        Suivant
+                        <span aria-hidden="true" class="ml-2">→</span>
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="submit-button"
+                        class="hidden w-full items-center justify-center rounded-xl bg-primary px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto sm:w-auto"
+                    >
+                        <span id="submit-button-text">Créer mon dossier</span>
+                    </button>
+
                 </div>
-                <div id="step-label-2" class="text-gray-400">
-                    Contact
-                </div>
-                <div id="step-label-3" class="text-gray-400">
-                    Vos besoins
-                </div>
-            </div>
+
+            </form>
+
         </div>
 
-        {{-- Étape 1 : Identité --}}
-        <section data-step="1" aria-labelledby="step-title-1">
-            <div class="mb-6">
-                <h2 id="step-title-1" class="mb-2 text-xl font-bold text-gray-900">
-                    Faisons connaissance
-                </h2>
+        {{-- =========================================
+             CONFIDENTIALITÉ
+        ========================================== --}}
 
-                <p class="text-sm leading-6 text-gray-600">
-                    Commençons par les informations qui permettront
-                    d’identifier votre dossier.
-                </p>
-            </div>
+        <p class="mx-auto mt-3 max-w-xl text-center text-xs leading-5 text-muted">
+            Les informations communiquées sont utilisées pour la création
+            et le suivi de votre dossier dans le cadre de votre parcours
+            d'orientation et d'accompagnement.
+        </p>
 
-            <div class="space-y-5">
-                <div>
-                    <label for="last_name" class="mb-2 block text-sm font-semibold text-gray-800">
-                        Nom <span class="text-red-600">*</span>
-                    </label>
+    </div>
 
-                    <input
-                        id="last_name"
-                        name="last_name"
-                        type="text"
-                        required
-                        maxlength="100"
-                        autocomplete="family-name"
-                        placeholder="Votre nom de famille"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
-                    >
-                </div>
+</section>
 
-                <div>
-                    <label for="first_name" class="mb-2 block text-sm font-semibold text-gray-800">
-                        Prénoms <span class="text-red-600">*</span>
-                    </label>
-
-                    <input
-                        id="first_name"
-                        name="first_name"
-                        type="text"
-                        required
-                        maxlength="150"
-                        autocomplete="given-name"
-                        placeholder="Votre ou vos prénoms"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
-                    >
-                </div>
-            </div>
-        </section>
-
-        {{-- Étape 2 : Contact --}}
-        <section data-step="2" aria-labelledby="step-title-2" hidden>
-            <div class="mb-6">
-                <h2 id="step-title-2" class="mb-2 text-xl font-bold text-gray-900">
-                    Comment vous contacter ?
-                </h2>
-
-                <p class="text-sm leading-6 text-gray-600">
-                    Ces informations nous aideront à vous contacter
-                    au sujet de votre parcours.
-                </p>
-            </div>
-
-            <div class="space-y-5">
-                <div>
-                    <label for="phone" class="mb-2 block text-sm font-semibold text-gray-800">
-                        Téléphone / WhatsApp <span class="text-red-600">*</span>
-                    </label>
-
-                    <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        required
-                        maxlength="30"
-                        autocomplete="tel"
-                        placeholder="Votre numéro de téléphone"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
-                    >
-                </div>
-
-                <div>
-                    <label for="email" class="mb-2 block text-sm font-semibold text-gray-800">
-                        Adresse e-mail
-                    </label>
-
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        maxlength="255"
-                        autocomplete="email"
-                        placeholder="exemple@domaine.com"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
-                    >
-                    <p class="mt-2 text-sm text-gray-500">
-                        Facultatif.
-                    </p>
-                </div>
-
-                <div>
-                    <label for="city" class="mb-2 block text-sm font-semibold text-gray-800">
-                        Ville / Commune
-                    </label>
-
-                    <input
-                        id="city"
-                        name="city"
-                        type="text"
-                        maxlength="255"
-                        autocomplete="address-level2"
-                        placeholder="Votre ville ou commune"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
-                    >
-                    <p class="mt-2 text-sm text-gray-500">
-                        Facultatif.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        {{-- Étape 3 : Besoins --}}
-        <section data-step="3" aria-labelledby="step-title-3" hidden>
-            <div class="mb-6">
-                <h2 id="step-title-3" class="mb-2 text-xl font-bold text-gray-900">
-                    Parlez-nous de vos besoins
-                </h2>
-
-                <p class="text-sm leading-6 text-gray-600">
-                    Expliquez-nous ce que vous recherchez afin de mieux
-                    préparer votre orientation.
-                </p>
-            </div>
-
-            <div>
-                <label for="need" class="mb-2 block text-sm font-semibold text-gray-800">
-                    Quels sont vos besoins et vos objectifs ?
-                </label>
-
-                <textarea
-                    id="need"
-                    name="need"
-                    rows="6"
-                    maxlength="1000"
-                    placeholder="Ex. : trouver un emploi, renforcer mes compétences, créer une entreprise ou développer mon activité..."
-                    class="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
-                ></textarea>
-
-                <div class="mt-2 flex justify-between gap-3 text-sm text-gray-500">
-                    <span>Facultatif</span>
-                    <span id="need-counter">0 / 1000</span>
-                </div>
-            </div>
-
-            <div class="mt-6 rounded-lg border border-blue-100 bg-blue-50 p-4">
-                <p class="text-sm leading-6 text-blue-900">
-                    Après validation, votre dossier sera créé et vous
-                    pourrez poursuivre avec le questionnaire d’orientation.
-                </p>
-            </div>
-        </section>
-
-        {{-- Messages --}}
-        <div
-            id="form-message"
-            role="alert"
-            aria-live="polite"
-            class="hidden rounded-lg border px-4 py-3 text-sm leading-6"
-        ></div>
-
-        {{-- Navigation --}}
-        <div class="flex flex-col-reverse gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-between">
-            <button
-                type="button"
-                id="previous-button"
-                class="hidden w-full items-center justify-center rounded-lg border border-gray-300 px-5 py-3 font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-gray-100 sm:w-auto"
-            >
-                <span aria-hidden="true" class="mr-2">←</span>
-                Précédent
-            </button>
-
-            <button
-                type="button"
-                id="next-button"
-                class="flex w-full items-center justify-center rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 sm:ml-auto sm:w-auto"
-            >
-                Suivant
-                <span aria-hidden="true" class="ml-2">→</span>
-            </button>
-
-            <button
-                type="submit"
-                id="submit-button"
-                class="hidden w-full items-center justify-center rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto sm:w-auto"
-            >
-                <span id="submit-button-text">Créer mon dossier</span>
-            </button>
-        </div>
-    </form>
-</div>
+{{-- =========================================
+     JAVASCRIPT — LOGIQUE EXISTANTE CONSERVÉE
+========================================== --}}
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -293,13 +436,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function hideMessage() {
         message.textContent = '';
         message.className =
-            'hidden rounded-lg border px-4 py-3 text-sm leading-6';
+            'hidden rounded-xl border px-4 py-3 text-sm leading-6';
     }
 
     function showMessage(text, type = 'error') {
         message.textContent = text;
         message.className =
-            'rounded-lg border px-4 py-3 text-sm leading-6';
+            'rounded-xl border px-4 py-3 text-sm leading-6';
 
         if (type === 'error') {
             message.classList.add(
@@ -309,9 +452,9 @@ document.addEventListener('DOMContentLoaded', () => {
             );
         } else {
             message.classList.add(
-                'border-blue-200',
-                'bg-blue-50',
-                'text-blue-800'
+                'border-primary/20',
+                'bg-primary-light',
+                'text-primary-dark'
             );
         }
 
@@ -335,8 +478,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const label = document.getElementById(`step-label-${i}`);
 
             label.classList.toggle('font-semibold', i === currentStep);
-            label.classList.toggle('text-blue-700', i === currentStep);
-            label.classList.toggle('text-gray-400', i !== currentStep);
+            label.classList.toggle('text-primary-dark', i === currentStep);
+            label.classList.toggle('text-slate-400', i !== currentStep);
         }
     }
 
@@ -486,4 +629,5 @@ document.addEventListener('DOMContentLoaded', () => {
     displayStep(1);
 });
 </script>
+
 @endsection

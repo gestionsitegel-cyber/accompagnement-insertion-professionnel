@@ -60,7 +60,7 @@
         {{-- Actions desktop --}}
         <div class="hidden items-center gap-3 lg:flex">
 
-            <a href="{{ url('/reprendre') }}"
+            <a href="{{ url('/reprendre-parcours') }}"
                class="rounded-xl border border-primary/20 px-4 py-3 text-sm font-bold text-primary-dark transition duration-300 hover:border-primary hover:bg-primary-light">
                 Déjà inscrit ?
             </a>
@@ -163,7 +163,7 @@
 
             <div class="mt-3 grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2">
 
-                <a href="{{ url('/reprendre') }}"
+                <a href="{{ url('/reprendre-parcours') }}"
                    class="rounded-xl border border-primary/20 px-4 py-3 text-center text-sm font-bold text-primary-dark transition hover:bg-primary-light">
                     Reprendre mon dossier
                 </a>

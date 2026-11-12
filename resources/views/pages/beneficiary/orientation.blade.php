@@ -4,161 +4,243 @@
 
 @section('content')
 
-{{-- Messages de confirmation et d'erreur --}}
-@if (session('success'))
-    <div class="max-w-2xl mx-auto px-4 pt-24 relative z-10">
-        <div class="rounded-lg border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-800">
-            {{ session('success') }}
-        </div>
-    </div>
-@endif
+<div class="min-h-[calc(100vh-80px)] bg-background px-4 py-5 sm:px-6 sm:py-7">
 
-@if (session('error'))
-    <div class="max-w-2xl mx-auto px-4 pt-24 relative z-10">
-        <div class="rounded-lg border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
-            {{ session('error') }}
-        </div>
-    </div>
-@endif
+    <div class="mx-auto max-w-3xl">
 
-@if ($errors->any())
-    <div class="max-w-2xl mx-auto px-4 pt-24 relative z-10">
-        <div class="rounded-lg border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
-            <p class="mb-2 font-semibold">
-                Veuillez corriger les erreurs suivantes :
+        {{-- =========================================
+             MESSAGES DE CONFIRMATION ET D'ERREUR
+        ========================================== --}}
+
+        @if (session('success'))
+            <div class="mb-4 flex gap-3 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm leading-6 text-green-800">
+                <span class="shrink-0 font-bold">✓</span>
+                <p>{{ session('success') }}</p>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="mb-4 flex gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800">
+                <span class="shrink-0 font-bold">!</span>
+                <p>{{ session('error') }}</p>
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800">
+
+                <p class="mb-2 font-bold">
+                    Veuillez corriger les erreurs suivantes :
+                </p>
+
+                <ul class="list-inside list-disc">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+
+            </div>
+        @endif
+
+        {{-- =========================================
+             INTRODUCTION
+        ========================================== --}}
+
+        <div class="mb-5 text-center sm:mb-6">
+
+            <h1 class="text-2xl font-extrabold leading-tight tracking-tight text-text sm:text-3xl lg:text-4xl">
+                Faisons le point sur votre situation
+            </h1>
+
+            <p class="mx-auto mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">
+                Répondez à quelques questions pour identifier le parcours
+                adapté à votre situation.
             </p>
 
-            <ul class="list-inside list-disc">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    </div>
-@endif
-
-<div class="max-w-2xl mx-auto px-4 py-10">
-
-    <div class="mb-8">
-        <p class="text-sm font-semibold text-indigo-600 mb-2">
-            Votre parcours
-        </p>
-
-        <h1 class="text-3xl font-bold text-gray-900">
-            Faisons le point sur votre situation
-        </h1>
-
-        <p class="text-gray-600 mt-3">
-            Répondez à quelques questions pour identifier le parcours
-            adapté à votre situation.
-        </p>
-    </div>
-
-    <div class="mb-8">
-        <div class="flex justify-between text-sm text-gray-600 mb-2">
-            <span id="step-counter">Étape 1 sur 1</span>
-            <span id="step-percentage">100 %</span>
         </div>
 
-        <div
-            id="progress-container"
-            class="w-full bg-gray-200 rounded-full h-2"
-            role="progressbar"
-            aria-label="Progression du questionnaire"
-            aria-valuemin="1"
-            aria-valuemax="1"
-            aria-valuenow="1"
-        >
-            <div
-                id="progress-bar"
-                class="bg-indigo-600 h-2 rounded-full transition-all duration-300"
-                style="width: 100%"
-            ></div>
-        </div>
-    </div>
+        {{-- =========================================
+             CARTE DU QUESTIONNAIRE
+        ========================================== --}}
 
-    <form id="orientation-form" class="space-y-8" novalidate>
-        @csrf
+        <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_10px_30px_rgba(23,33,43,0.05)]">
 
-        @foreach ($sections as $section)
-            @foreach ($section->questions as $question)
-                <section
-                    data-panel="{{ $question->code }}"
-                    class="space-y-5"
-                    @if (!$loop->first || !$loop->parent->first) hidden @endif
-                >
-                    <div>
-                        <h2
-                            tabindex="-1"
-                            class="text-xl font-semibold text-gray-900"
+            <div class="h-1 bg-primary"></div>
+
+            <form id="orientation-form" class="space-y-5 p-4 sm:space-y-6 sm:p-6 lg:p-7" novalidate>
+
+                @csrf
+
+                {{-- =========================================
+                     PROGRESSION
+                ========================================== --}}
+
+                <div class="rounded-xl border border-border bg-background p-3 sm:p-4">
+
+                    <div class="mb-2 flex items-center justify-between gap-3">
+
+                        <span id="step-counter" class="text-xs font-bold text-primary-dark sm:text-sm">
+                            Étape 1 sur 1
+                        </span>
+
+                        <span id="step-percentage" class="text-xs font-semibold text-muted sm:text-sm">
+                            100 %
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="progress-container"
+                        class="h-1.5 w-full overflow-hidden rounded-full bg-border"
+                        role="progressbar"
+                        aria-label="Progression du questionnaire"
+                        aria-valuemin="1"
+                        aria-valuemax="1"
+                        aria-valuenow="1"
+                    >
+                        <div
+                            id="progress-bar"
+                            class="h-full rounded-full bg-primary transition-all duration-300"
+                            style="width: 100%"
+                        ></div>
+                    </div>
+
+                </div>
+
+                {{-- =========================================
+                     QUESTIONS DYNAMIQUES
+                ========================================== --}}
+
+                @foreach ($sections as $section)
+                    @foreach ($section->questions as $question)
+
+                        <section
+                            data-panel="{{ $question->code }}"
+                            class="space-y-4"
+                            @if (!$loop->first || !$loop->parent->first) hidden @endif
                         >
-                            {{ $question->label }}
-                        </h2>
 
-                        @if ($question->description)
-                            <p class="mt-2 text-gray-600">
-                                {{ $question->description }}
-                            </p>
-                        @endif
-                    </div>
+                            {{-- TITRE DE LA QUESTION --}}
 
-                    <div class="space-y-3">
-                        @foreach ($question->options as $option)
-                            <label
-                                class="flex items-start gap-3 rounded-lg border border-gray-200 p-4 cursor-pointer hover:border-indigo-400"
-                            >
-                                <input
-                                    type="radio"
-                                    name="answers[{{ $question->code }}]"
-                                    value="{{ $option->code }}"
-                                    class="mt-1 text-indigo-600 focus:ring-indigo-500"
-                                    @checked(($previousAnswers[$question->code] ?? null) === $option->code)
-                                >
+                            <div>
 
-                                <span class="text-gray-800">
-                                    {{ $option->label }}
+                                <span class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-light text-sm font-extrabold text-primary-dark">
+                                    ?
                                 </span>
-                            </label>
-                        @endforeach
-                    </div>
-                </section>
-            @endforeach
-        @endforeach
 
-        <div
-            id="orientation-message"
-            role="alert"
-            aria-live="polite"
-            class="hidden rounded-lg bg-red-50 border border-red-200 text-red-700 p-4"
-        ></div>
+                                <h2
+                                    tabindex="-1"
+                                    class="text-lg font-extrabold leading-snug tracking-tight text-text sm:text-xl"
+                                >
+                                    {{ $question->label }}
+                                </h2>
 
-        <div class="flex items-center justify-between gap-4 pt-4">
-            <button
-                type="button"
-                id="previous-button"
-                class="hidden rounded-lg border border-gray-300 px-5 py-3 text-gray-700 hover:bg-gray-50"
-            >
-                Précédent
-            </button>
+                                @if ($question->description)
+                                    <p class="mt-2 text-sm leading-6 text-muted">
+                                        {{ $question->description }}
+                                    </p>
+                                @endif
 
-            <button
-                type="button"
-                id="next-button"
-                class="ml-auto rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
-            >
-                Suivant
-            </button>
+                            </div>
 
-            <button
-                type="submit"
-                id="submit-button"
-                class="hidden ml-auto rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
-            >
-                Déterminer mon parcours
-            </button>
+                            {{-- OPTIONS DE RÉPONSE --}}
+
+                            <div class="space-y-2.5">
+
+                                @foreach ($question->options as $option)
+
+                                    <label
+                                        class="group flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-white p-3 transition duration-200 hover:border-primary hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary-light has-[:checked]:shadow-sm sm:p-4"
+                                    >
+
+                                        <input
+                                            type="radio"
+                                            name="answers[{{ $question->code }}]"
+                                            value="{{ $option->code }}"
+                                            class="mt-1 h-4 w-4 shrink-0 accent-primary focus:ring-primary"
+                                            @checked(($previousAnswers[$question->code] ?? null) === $option->code)
+                                        >
+
+                                        <span class="text-sm font-medium leading-6 text-slate-700 transition group-hover:text-text">
+                                            {{ $option->label }}
+                                        </span>
+
+                                    </label>
+
+                                @endforeach
+
+                            </div>
+
+                        </section>
+
+                    @endforeach
+                @endforeach
+
+                {{-- =========================================
+                     MESSAGE DE VALIDATION
+                ========================================== --}}
+
+                <div
+                    id="orientation-message"
+                    role="alert"
+                    aria-live="polite"
+                    class="hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800"
+                ></div>
+
+                {{-- =========================================
+                     NAVIGATION
+                ========================================== --}}
+
+                <div class="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+
+                    <button
+                        type="button"
+                        id="previous-button"
+                        class="hidden w-full items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-bold text-slate-600 transition hover:border-primary hover:bg-background hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/10 sm:w-auto"
+                    >
+                        <span aria-hidden="true" class="mr-2">←</span>
+                        Précédent
+                    </button>
+
+                    <button
+                        type="button"
+                        id="next-button"
+                        class="ml-auto flex w-full items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/20 sm:w-auto"
+                    >
+                        Suivant
+                        <span aria-hidden="true" class="ml-2">→</span>
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="submit-button"
+                        class="ml-auto hidden w-full items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                    >
+                        Déterminer mon parcours
+                    </button>
+
+                </div>
+
+            </form>
+
         </div>
-    </form>
+
+        {{-- =========================================
+             INFORMATIONS COMPLÉMENTAIRES
+        ========================================== --}}
+
+        <p class="mx-auto mt-3 max-w-xl text-center text-xs leading-5 text-slate-400">
+            Vos réponses nous permettront de mieux comprendre votre situation
+            et de vous orienter vers le parcours correspondant à vos besoins.
+        </p>
+
+    </div>
+
 </div>
+
+{{-- =========================================
+     JAVASCRIPT — LOGIQUE MÉTIER CONSERVÉE
+========================================== --}}
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -407,5 +489,5 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
 });
 </script>
-@endsection
 
+@endsection

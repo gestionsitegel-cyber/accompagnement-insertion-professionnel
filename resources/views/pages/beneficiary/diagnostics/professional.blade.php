@@ -4,384 +4,481 @@
 @section('title', 'Diagnostic professionnel')
 
 @section('content')
-<div class="mx-auto max-w-3xl px-4 py-12">
 
-    <p class="mb-2 text-sm font-semibold text-blue-700">
-        DIAGNOSTIC PROFESSIONNEL
-    </p>
+<div class="min-h-[calc(100vh-80px)] bg-background px-4 py-3 sm:px-6 sm:py-4">
 
-    <h1 class="mb-3 text-3xl font-bold">
-        Formulaire de diagnostic professionnel
-    </h1>
+    <div class="mx-auto max-w-4xl">
 
-    <p class="mb-8 text-gray-600">
-        Ce formulaire nous permettra de mieux connaître votre profil,
-        vos compétences et vos besoins d'accompagnement.
-    </p>
+        {{-- EN-TÊTE --}}
 
-    @if ($errors->any())
-        <div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
-            <p class="mb-2 font-semibold">Certaines informations nécessitent une correction :</p>
-            <ul class="list-inside list-disc text-sm">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+        <div class="mb-3">
+
+            <h1 class="text-2xl font-extrabold tracking-tight text-text sm:text-3xl lg:text-4xl">
+                Formulaire de diagnostic professionnel
+            </h1>
+
+            <p class="mt-1 max-w-2xl text-sm leading-5 text-muted sm:text-base">
+                Ce formulaire nous permettra de mieux connaître votre profil,
+                vos compétences et vos besoins d'accompagnement.
+            </p>
+
         </div>
-    @endif
 
-    @if (session('success'))
-        <div class="mb-6 rounded-lg border border-green-200 bg-green-50 p-4 text-green-700">
-            {{ session('success') }}
-        </div>
-    @endif
+        {{-- MESSAGES D'ERREUR ET DE CONFIRMATION --}}
 
-    <form
-        id="professionalDiagnosticForm"
-        method="POST"
-        action="{{ route('diagnostic.professional.submit') }}"
-        enctype="multipart/form-data"
-        class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
-    >
-        @csrf
+        @if ($errors->any())
+            <div class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
 
-        <input
-            type="hidden"
-            name="questionnaire_session_id"
-            value="{{ $questionnaireSession->id }}"
+                <p class="mb-2 font-semibold">
+                    Certaines informations nécessitent une correction :
+                </p>
+
+                <ul class="list-inside list-disc">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+
+            </div>
+        @endif
+
+        @if (session('success'))
+            <div class="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        {{-- FORMULAIRE --}}
+
+        <form
+            id="professionalDiagnosticForm"
+            method="POST"
+            action="{{ route('diagnostic.professional.submit') }}"
+            enctype="multipart/form-data"
+            class="overflow-hidden rounded-2xl border border-border bg-white shadow-sm"
         >
+            <div class="h-1 bg-primary"></div>
 
-        {{-- Indicateur de progression --}}
-        <div class="mb-8">
-            <div class="mb-3 flex items-center justify-between">
-                <span class="text-sm font-semibold text-gray-700">
-                    Progression du formulaire
-                </span>
-                <span id="stepCounter" class="text-sm font-semibold text-blue-700">
-                    Étape 1 sur 5
-                </span>
-            </div>
+            <div class="p-3 sm:p-4 lg:p-5">
 
-            <div class="h-2 overflow-hidden rounded-full bg-gray-200">
-                <div
-                    id="progressBar"
-                    class="h-full rounded-full bg-blue-600 transition-all duration-300"
-                    style="width: 20%"
-                ></div>
-            </div>
+                @csrf
 
-            <div class="mt-4 grid grid-cols-5 gap-2">
-                @for ($i = 1; $i <= 5; $i++)
-                    <button
-                        type="button"
-                        class="step-indicator rounded-lg border px-2 py-2 text-xs font-semibold"
-                        data-step="{{ $i }}"
-                    >
-                        {{ $i }}
-                    </button>
-                @endfor
-            </div>
-        </div>
+                <input
+                    type="hidden"
+                    name="questionnaire_session_id"
+                    value="{{ $questionnaireSession->id }}"
+                >
 
-        @php
-            $answers = $answers ?? collect();
-            $sectionsByCode = $sections->keyBy('code');
+                {{-- INDICATEUR DE PROGRESSION --}}
 
-            $stepDefinitions = [
-                1 => [
-                    'code' => 'P1',
-                    'title' => 'Informations générales et état civil',
-                    'description' => 'Commençons par vos informations personnelles.',
-                ],
-                2 => [
-                    'code' => 'P2',
-                    'title' => 'Formation et niveau académique',
-                    'description' => 'Présentez votre parcours de formation.',
-                ],
-                3 => [
-                    'code' => 'P3',
-                    'title' => 'Situation professionnelle et disponibilité',
-                    'description' => 'Parlez-nous de votre situation actuelle et de vos disponibilités.',
-                ],
-                4 => [
-                    'code' => 'P4',
-                    'title' => 'Expériences et compétences métiers',
-                    'description' => 'Présentez vos expériences et vos compétences pratiques.',
-                ],
-                5 => [
-                    'code' => 'P5',
-                    'title' => 'Besoins et projet professionnel',
-                    'description' => 'Précisez vos objectifs et vos besoins d’accompagnement.',
-                ],
-            ];
-        @endphp
+                <div class="mb-4 rounded-xl border border-border bg-background p-2.5 sm:p-3">
 
-        @foreach ($stepDefinitions as $stepNumber => $definition)
-            @php
-                $section = $sectionsByCode->get($definition['code']);
-            @endphp
+                    <div class="mb-2 flex items-center justify-between gap-3">
 
-            <section
-                class="diagnostic-step {{ $stepNumber === 1 ? '' : 'hidden' }}"
-                data-step="{{ $stepNumber }}"
-            >
-                <div class="mb-6">
-                    <p class="mb-1 text-sm font-semibold text-blue-700">
-                        ÉTAPE {{ $stepNumber }} / 5
-                    </p>
+                        <span class="text-xs font-bold text-text sm:text-sm">
+                            Progression du formulaire
+                        </span>
 
-                    <h2 class="text-2xl font-bold text-gray-900">
-                        {{ $definition['title'] }}
-                    </h2>
+                        <span id="stepCounter" class="text-xs font-bold text-primary-dark sm:text-sm">
+                            Étape 1 sur 5
+                        </span>
 
-                    <p class="mt-2 text-sm text-gray-600">
-                        {{ $definition['description'] }}
-                    </p>
-                </div>
+                    </div>
 
-                @if ($section)
-                    @foreach ($section->questions as $question)
-                        @php
-                            $answer = $answers->get($question->id);
-                            $selectedOptionId = $answer?->question_option_id;
-
-                            $selectedOptionIds = $answer?->value_json['option_ids'] ?? [];
-
-                            $questionCode = $question->code;
-                            $isDepartment = $questionCode === 'PRO_1_7_DEPARTMENT';
-                            $isCommune = $questionCode === 'PRO_1_7_COMMUNE';
-                            $isCvQuestion = $questionCode === 'PRO_4_3';
-
-                            $selectedOptionCode = $answer?->option?->code;
-                            $showCv = $isCvQuestion && $selectedOptionCode === 'oui';
-                        @endphp
+                    <div class="h-1.5 overflow-hidden rounded-full bg-border">
 
                         <div
-                            class="question-field mb-7"
-                            data-question-code="{{ $questionCode }}"
-                            data-question-id="{{ $question->id }}"
-                        >
-                            <label class="mb-2 block font-semibold text-gray-800">
-                                {{ $question->label }}
+                            id="progressBar"
+                            class="h-full rounded-full bg-primary transition-all duration-300"
+                            style="width: 20%"
+                        ></div>
 
-                                @if ($question->is_required)
-                                    <span class="text-red-600">*</span>
-                                @endif
-                            </label>
+                    </div>
 
-                            @if ($question->description)
-                                <p class="mb-3 text-sm text-gray-500">
-                                    {{ $question->description }}
-                                </p>
-                            @endif
+<div class="mt-2 grid grid-cols-5 gap-2">
 
-                            <input
-                                type="hidden"
-                                name="answers_present[{{ $question->id }}]"
-                                value="1"
-                            >
+    @for ($i = 1; $i <= 5; $i++)
 
-                            @if ($question->question_type === 'text')
-                                <input
-                                    type="text"
-                                    name="answers[{{ $question->id }}]"
-                                    value="{{ old('answers.'.$question->id, $answer?->value) }}"
-                                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:outline-none"
-                                    @required($question->is_required)
-                                >
+        <button
+            type="button"
+            class="step-indicator rounded-xl border border-primary/20 bg-primary px-3 py-1.5 text-xs font-semibold text-primary-dark transition hover:border-primary hover:bg-primary/10"
+            data-step="{{ $i }}"
+        >
+            {{ $i }}
+        </button>
 
-                            @elseif ($question->question_type === 'date')
-                                <input
-                                    type="date"
-                                    name="answers[{{ $question->id }}]"
-                                    value="{{ old('answers.'.$question->id, $answer?->value) }}"
-                                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:outline-none"
-                                    @required($question->is_required)
-                                >
+    @endfor
 
-                            @elseif ($question->question_type === 'number')
-                                <input
-                                    type="number"
-                                    name="answers[{{ $question->id }}]"
-                                    min="0"
-                                    value="{{ old('answers.'.$question->id, $answer?->value ?? $answer?->numeric_value) }}"
-                                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:outline-none"
-                                    @required($question->is_required)
-                                >
+</div>
 
-                            @elseif ($question->question_type === 'textarea')
-                                <textarea
-                                    name="answers[{{ $question->id }}]"
-                                    rows="4"
-                                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:outline-none"
-                                    @required($question->is_required)
-                                >{{ old('answers.'.$question->id, $answer?->value) }}</textarea>
+                </div>
 
-                            @elseif ($question->question_type === 'single_choice')
-                                <div class="space-y-3">
-                                    @foreach ($question->options as $option)
-                                        @php
-                                            $isSelected = (string) old(
-                                                'answers.'.$question->id,
-                                                $selectedOptionId
-                                            ) === (string) $option->id;
+                @php
+                    $answers = $answers ?? collect();
+                    $sectionsByCode = $sections->keyBy('code');
 
-                                            $optionDepartment = $option->metadata['department'] ?? null;
-                                        @endphp
+                    $stepDefinitions = [
+                        1 => [
+                            'code' => 'P1',
+                            'title' => 'Informations générales et état civil',
+                            'description' => 'Commençons par vos informations personnelles.',
+                        ],
+                        2 => [
+                            'code' => 'P2',
+                            'title' => 'Formation et niveau académique',
+                            'description' => 'Présentez votre parcours de formation.',
+                        ],
+                        3 => [
+                            'code' => 'P3',
+                            'title' => 'Situation professionnelle et disponibilité',
+                            'description' => 'Parlez-nous de votre situation actuelle et de vos disponibilités.',
+                        ],
+                        4 => [
+                            'code' => 'P4',
+                            'title' => 'Expériences et compétences métiers',
+                            'description' => 'Présentez vos expériences et vos compétences pratiques.',
+                        ],
+                        5 => [
+                            'code' => 'P5',
+                            'title' => 'Besoins et projet professionnel',
+                            'description' => 'Précisez vos objectifs et vos besoins d’accompagnement.',
+                        ],
+                    ];
+                @endphp
 
-                                        <label
-                                            class="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50"
-                                            @if ($isCommune)
-                                                data-department="{{ $optionDepartment }}"
-                                            @endif
-                                        >
-                                            <input
-                                                type="radio"
-                                                name="answers[{{ $question->id }}]"
-                                                value="{{ $option->id }}"
-                                                class="mt-1"
-                                                @checked($isSelected)
-                                                @required($question->is_required)
-                                                @if ($isDepartment)
-                                                    data-department-choice="{{ $option->code }}"
-                                                @endif
-                                                @if ($isCvQuestion)
-                                                    data-cv-choice="{{ $option->code }}"
-                                                @endif
-                                            >
+                @foreach ($stepDefinitions as $stepNumber => $definition)
 
-                                            <span class="text-gray-700">
-                                                {{ $option->label }}
-                                            </span>
-                                        </label>
-                                    @endforeach
-                                </div>
+                    @php
+                        $section = $sectionsByCode->get($definition['code']);
+                    @endphp
 
-                                @if ($isCommune)
-                                    <p class="mt-2 text-xs text-gray-500">
-                                        Les communes proposées dépendent du département sélectionné.
-                                    </p>
-                                @endif
+                    <section
+                        class="diagnostic-step {{ $stepNumber === 1 ? '' : 'hidden' }}"
+                        data-step="{{ $stepNumber }}"
+                    >
 
-                                @if ($isCvQuestion)
-                                    <div
-                                        id="cvUploadContainer"
-                                        class="{{ $showCv ? '' : 'hidden' }} mt-5 rounded-lg border border-blue-200 bg-blue-50 p-4"
-                                    >
-                                        <label class="mb-2 block font-semibold text-gray-800">
-                                            Joindre votre CV (facultatif)
-                                        </label>
+                        {{-- TITRE DE L'ÉTAPE --}}
 
-                                        <p class="mb-3 text-sm text-gray-600">
-                                            Formats acceptés : PDF, JPG, JPEG ou PNG.
-                                        </p>
+                        <div class="mb-3 border-b border-border pb-2">
 
-                                        <input
-                                            type="file"
-                                            name="cv_file"
-                                            accept=".pdf,.jpg,.jpeg,.png"
-                                            class="block w-full text-sm text-gray-700"
-                                        >
+                            <p class="mb-2 text-xs font-bold uppercase tracking-wider text-primary-dark">
+                                ÉTAPE {{ $stepNumber }} / 5
+                            </p>
 
-                                        @if (!empty($documents) && $documents->isNotEmpty())
-                                            <div class="mt-3 text-sm text-gray-600">
-                                                <p class="font-semibold">Document(s) déjà transmis :</p>
-                                                @foreach ($documents as $document)
-                                                    <p>{{ $document->original_name }}</p>
-                                                @endforeach
-                                            </div>
-                                        @endif
-                                    </div>
-                                @endif
+                            <h2 class="text-lg font-extrabold leading-snug text-text sm:text-xl">
+                                {{ $definition['title'] }}
+                            </h2>
 
-                            @elseif ($question->question_type === 'multiple_choice')
+                            <p class="mt-1 text-xs leading-5 text-muted sm:text-sm">
+                                {{ $definition['description'] }}
+                            </p>
+
+                        </div>
+
+                        @if ($section)
+
+                            @foreach ($section->questions as $question)
+
                                 @php
-                                    $maxSelections = $question->metadata['max_selections'] ?? null;
+                                    $answer = $answers->get($question->id);
+                                    $selectedOptionId = $answer?->question_option_id;
+
+                                    $selectedOptionIds = $answer?->value_json['option_ids'] ?? [];
+
+                                    $questionCode = $question->code;
+                                    $isDepartment = $questionCode === 'PRO_1_7_DEPARTMENT';
+                                    $isCommune = $questionCode === 'PRO_1_7_COMMUNE';
+                                    $isCvQuestion = $questionCode === 'PRO_4_3';
+
+                                    $selectedOptionCode = $answer?->option?->code;
+                                    $showCv = $isCvQuestion && $selectedOptionCode === 'oui';
                                 @endphp
 
                                 <div
-                                    class="space-y-3"
-                                    @if ($maxSelections)
-                                        data-max-selections="{{ $maxSelections }}"
-                                    @endif
+                                    class="question-field mb-6"
+                                    data-question-code="{{ $questionCode }}"
+                                    data-question-id="{{ $question->id }}"
                                 >
-                                    @foreach ($question->options as $option)
-                                        <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50">
-                                            <input
-                                                type="checkbox"
-                                                name="answers[{{ $question->id }}][]"
-                                                value="{{ $option->id }}"
-                                                class="mt-1 multiple-choice-option"
-                                                @checked(
-                                                    in_array($option->id, old(
+
+                                    {{-- LIBELLÉ DE LA QUESTION --}}
+
+                                    <label class="mb-2 block text-sm font-bold leading-6 text-text">
+                                        {{ $question->label }}
+
+                                        @if ($question->is_required)
+                                            <span class="text-red-600">*</span>
+                                        @endif
+                                    </label>
+
+                                    @if ($question->description)
+                                        <p class="mb-3 text-xs leading-5 text-muted sm:text-sm">
+                                            {{ $question->description }}
+                                        </p>
+                                    @endif
+
+                                    <input
+                                        type="hidden"
+                                        name="answers_present[{{ $question->id }}]"
+                                        value="1"
+                                    >
+
+                                    @if ($question->question_type === 'text')
+
+                                        <input
+                                            type="text"
+                                            name="answers[{{ $question->id }}]"
+                                            value="{{ old('answers.'.$question->id, $answer?->value) }}"
+                                            class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                                            @required($question->is_required)
+                                        >
+
+                                    @elseif ($question->question_type === 'date')
+
+                                        <input
+                                            type="date"
+                                            name="answers[{{ $question->id }}]"
+                                            value="{{ old('answers.'.$question->id, $answer?->value) }}"
+                                            class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                                            @required($question->is_required)
+                                        >
+
+                                    @elseif ($question->question_type === 'number')
+
+                                        <input
+                                            type="number"
+                                            name="answers[{{ $question->id }}]"
+                                            min="0"
+                                            value="{{ old('answers.'.$question->id, $answer?->value ?? $answer?->numeric_value) }}"
+                                            class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                                            @required($question->is_required)
+                                        >
+
+                                    @elseif ($question->question_type === 'textarea')
+
+                                        <textarea
+                                            name="answers[{{ $question->id }}]"
+                                            rows="4"
+                                            class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-text outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+                                            @required($question->is_required)
+                                        >{{ old('answers.'.$question->id, $answer?->value) }}</textarea>
+
+                                    @elseif ($question->question_type === 'single_choice')
+
+                                        {{-- CHOIX SIMPLES : CARTES DEUX PAR DEUX --}}
+
+                                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+                                            @foreach ($question->options as $option)
+
+                                                @php
+                                                    $isSelected = (string) old(
                                                         'answers.'.$question->id,
-                                                        $selectedOptionIds
-                                                    ))
-                                                )
+                                                        $selectedOptionId
+                                                    ) === (string) $option->id;
+
+                                                    $optionDepartment = $option->metadata['department'] ?? null;
+                                                @endphp
+
+                                                <label
+                                                    class="flex h-full cursor-pointer items-start gap-3 rounded-xl border border-border bg-white p-3 transition duration-200 hover:border-primary hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary-light has-[:checked]:shadow-sm sm:p-4"
+                                                    @if ($isCommune)
+                                                        data-department="{{ $optionDepartment }}"
+                                                    @endif
+                                                >
+
+                                                    <input
+                                                        type="radio"
+                                                        name="answers[{{ $question->id }}]"
+                                                        value="{{ $option->id }}"
+                                                        class="mt-1 h-4 w-4 shrink-0 accent-primary"
+                                                        @checked($isSelected)
+                                                        @required($question->is_required)
+                                                        @if ($isDepartment)
+                                                            data-department-choice="{{ $option->code }}"
+                                                        @endif
+                                                        @if ($isCvQuestion)
+                                                            data-cv-choice="{{ $option->code }}"
+                                                        @endif
+                                                    >
+
+                                                    <span class="text-sm font-medium leading-6 text-slate-700">
+                                                        {{ $option->label }}
+                                                    </span>
+
+                                                </label>
+
+                                            @endforeach
+
+                                        </div>
+
+                                        @if ($isCommune)
+
+                                            <p class="mt-2 text-xs leading-5 text-muted">
+                                                Les communes proposées dépendent du département sélectionné.
+                                            </p>
+
+                                        @endif
+
+                                        @if ($isCvQuestion)
+
+                                            <div
+                                                id="cvUploadContainer"
+                                                class="{{ $showCv ? '' : 'hidden' }} mt-4 rounded-xl border border-primary/20 bg-primary-light p-4"
                                             >
 
-                                            <span class="text-gray-700">
-                                                {{ $option->label }}
-                                            </span>
-                                        </label>
-                                    @endforeach
+                                                <label class="mb-2 block text-sm font-bold text-text">
+                                                    Joindre votre CV (facultatif)
+                                                </label>
+
+                                                <p class="mb-3 text-xs leading-5 text-muted">
+                                                    Formats acceptés : PDF, JPG, JPEG ou PNG.
+                                                </p>
+
+                                                <input
+                                                    type="file"
+                                                    name="cv_file"
+                                                    accept=".pdf,.jpg,.jpeg,.png"
+                                                    class="block w-full text-sm text-slate-700"
+                                                >
+
+                                                @if (!empty($documents) && $documents->isNotEmpty())
+
+                                                    <div class="mt-3 text-sm text-muted">
+
+                                                        <p class="font-semibold">
+                                                            Document(s) déjà transmis :
+                                                        </p>
+
+                                                        @foreach ($documents as $document)
+                                                            <p>{{ $document->original_name }}</p>
+                                                        @endforeach
+
+                                                    </div>
+
+                                                @endif
+
+                                            </div>
+
+                                        @endif
+
+                                    @elseif ($question->question_type === 'multiple_choice')
+
+                                        @php
+                                            $maxSelections = $question->metadata['max_selections'] ?? null;
+                                        @endphp
+
+                                        {{-- CHOIX MULTIPLES : CARTES DEUX PAR DEUX --}}
+
+                                        <div
+                                            class="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                                            @if ($maxSelections)
+                                                data-max-selections="{{ $maxSelections }}"
+                                            @endif
+                                        >
+
+                                            @foreach ($question->options as $option)
+
+                                                <label class="flex h-full cursor-pointer items-start gap-3 rounded-xl border border-border bg-white p-3 transition duration-200 hover:border-primary hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary-light has-[:checked]:shadow-sm sm:p-4">
+
+                                                    <input
+                                                        type="checkbox"
+                                                        name="answers[{{ $question->id }}][]"
+                                                        value="{{ $option->id }}"
+                                                        class="multiple-choice-option mt-1 h-4 w-4 shrink-0 accent-primary"
+                                                        @checked(
+                                                            in_array($option->id, old(
+                                                                'answers.'.$question->id,
+                                                                $selectedOptionIds
+                                                            ))
+                                                        )
+                                                    >
+
+                                                    <span class="text-sm font-medium leading-6 text-slate-700">
+                                                        {{ $option->label }}
+                                                    </span>
+
+                                                </label>
+
+                                            @endforeach
+
+                                        </div>
+
+                                        @if ($maxSelections)
+
+                                            <p class="mt-2 text-xs leading-5 text-muted">
+                                                Vous pouvez sélectionner au maximum {{ $maxSelections }} choix.
+                                            </p>
+
+                                        @endif
+
+                                    @endif
+
                                 </div>
 
-                                @if ($maxSelections)
-                                    <p class="mt-2 text-xs text-gray-500">
-                                        Vous pouvez sélectionner au maximum {{ $maxSelections }} choix.
-                                    </p>
-                                @endif
-                            @endif
-                        </div>
-                    @endforeach
-                @else
-                    <p class="rounded-lg bg-yellow-50 p-4 text-yellow-800">
-                        La section {{ $definition['code'] }} est introuvable dans le questionnaire.
-                    </p>
-                @endif
-            </section>
-        @endforeach
+                            @endforeach
 
-        {{-- Navigation entre les étapes --}}
-        <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-6">
-            <button
-                type="button"
-                id="previousStep"
-                class="rounded-lg border border-gray-300 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-50"
-            >
-                ← Précédent
-            </button>
+                        @else
 
-            <div class="flex flex-wrap gap-3">
-                <button
-                    type="submit"
-                    formaction="{{ route('diagnostic.professional.save-exit') }}"
-                    formnovalidate
-                    class="rounded-lg border border-blue-600 px-5 py-3 font-semibold text-blue-700 hover:bg-blue-50"
-                >
-                    Enregistrer et quitter
-                </button>
+                            <p class="rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-sm text-yellow-800">
+                                La section {{ $definition['code'] }} est introuvable dans le questionnaire.
+                            </p>
 
-                <button
-                    type="button"
-                    id="nextStep"
-                    class="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-                >
-                    Suivant →
-                </button>
+                        @endif
 
-                <button
-                    type="submit"
-                    id="finalSubmit"
-                    formaction="{{ route('diagnostic.professional.submit') }}"
-                    class="hidden rounded-lg bg-green-700 px-5 py-3 font-semibold text-white hover:bg-green-800"
-                >
-                    Valider le diagnostic
-                </button>
+                    </section>
+
+                @endforeach
+
+                {{-- NAVIGATION ENTRE LES ÉTAPES --}}
+
+                <div class="mt-7 flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+
+                    <button
+                        type="button"
+                        id="previousStep"
+                        class="rounded-xl border border-border bg-white px-5 py-3 text-sm font-bold text-slate-600 transition hover:border-primary hover:bg-background hover:text-primary-dark"
+                    >
+                        ← Précédent
+                    </button>
+
+                    <div class="flex flex-col gap-3 sm:flex-row">
+
+                        <button
+                            type="submit"
+                            formaction="{{ route('diagnostic.professional.save-exit') }}"
+                            formnovalidate
+                            class="rounded-xl border border-primary px-5 py-3 text-sm font-bold text-primary-dark transition hover:bg-primary-light"
+                        >
+                            Enregistrer et quitter
+                        </button>
+
+                        <button
+                            type="button"
+                            id="nextStep"
+                            class="rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/20"
+                        >
+                            Suivant →
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="finalSubmit"
+                            formaction="{{ route('diagnostic.professional.submit') }}"
+                            class="hidden rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primary-dark"
+                        >
+                            Valider le diagnostic
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
-        </div>
-    </form>
+
+        </form>
+
+    </div>
+
 </div>
 
 <script>
@@ -554,4 +651,5 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
 @endsection

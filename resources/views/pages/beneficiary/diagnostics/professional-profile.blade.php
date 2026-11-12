@@ -4,55 +4,76 @@
 @section('title', 'Mon profil professionnel')
 
 @section('content')
-<div class="relative z-10 mx-auto max-w-4xl px-4 pt-24 pb-12">
 
-    <div class="mb-8">
-        <p class="mb-2 text-sm font-semibold text-indigo-600">
-            MON ESPACE PERSONNEL
-        </p>
+<div class="relative z-10 mx-auto max-w-4xl px-4 pt-8 pb-6 sm:pt-10 sm:pb-8">
 
-        <h1 class="text-3xl font-bold text-gray-900">
+    {{-- EN-TÊTE --}}
+
+    <div class="mb-4">
+
+        <h1 class="text-2xl font-extrabold tracking-tight text-text sm:text-3xl">
             Mon profil professionnel
         </h1>
 
-        <p class="mt-3 text-gray-600">
+        <p class="mt-1 max-w-3xl text-sm leading-6 text-muted">
             Retrouvez les informations et les réponses enregistrées lors de votre diagnostic professionnel.
             Cette consultation est en lecture seule.
         </p>
+
     </div>
 
-    <div class="mb-8 rounded-xl border border-green-200 bg-green-50 p-5">
-        <p class="font-semibold text-green-800">
+    {{-- STATUT DU DIAGNOSTIC --}}
+
+    <div class="mb-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3">
+
+        <p class="text-sm font-bold text-green-800">
             Diagnostic professionnel terminé
         </p>
 
-        <p class="mt-1 text-sm text-green-700">
+        <p class="mt-0.5 text-xs text-green-700">
             Finalisé le
             {{ $journey->completed_at?->format('d/m/Y à H:i') ?? 'Date non renseignée' }}
         </p>
+
     </div>
 
-    <div class="mb-8 rounded-xl border border-gray-200 bg-white p-6">
-        <h2 class="mb-4 text-lg font-bold text-gray-900">
+    {{-- INFORMATIONS DU BÉNÉFICIAIRE --}}
+
+    <div class="mb-4 rounded-xl border border-border bg-white p-4 shadow-sm">
+
+        <h2 class="mb-3 text-base font-extrabold text-text">
             Informations du bénéficiaire
         </h2>
 
-        <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-                <p class="text-sm text-gray-500">Nom complet</p>
-                <p class="font-semibold text-gray-900">
+        <div class="grid gap-3 sm:grid-cols-2">
+
+            <div class="rounded-lg bg-background px-3 py-2.5">
+
+                <p class="text-xs font-medium text-muted">
+                    Nom complet
+                </p>
+
+                <p class="mt-0.5 text-sm font-semibold text-text">
                     {{ $journey->beneficiary->first_name }}
                     {{ $journey->beneficiary->last_name }}
                 </p>
+
             </div>
 
-            <div>
-                <p class="text-sm text-gray-500">Téléphone</p>
-                <p class="font-semibold text-gray-900">
+            <div class="rounded-lg bg-background px-3 py-2.5">
+
+                <p class="text-xs font-medium text-muted">
+                    Téléphone
+                </p>
+
+                <p class="mt-0.5 text-sm font-semibold text-text">
                     {{ $journey->beneficiary->phone }}
                 </p>
+
             </div>
+
         </div>
+
     </div>
 
     @php
@@ -77,21 +98,31 @@
         $departmentLabel = $departmentAnswer?->option?->label;
     @endphp
 
-    @foreach ($sections as $section)
-        <section class="mb-6 rounded-2xl border border-gray-200 bg-white p-6">
+    {{-- SECTIONS DU DIAGNOSTIC --}}
 
-            <div class="mb-6 border-b border-gray-100 pb-4">
-                <p class="mb-1 text-sm font-semibold text-indigo-600">
+<div class="grid grid-cols-1 gap-4 py-3 md:grid-cols-2">
+
+    @foreach ($sections as $section)
+        <section class="rounded-xl border border-border bg-white p-4 shadow-sm">
+
+            {{-- TITRE DE LA SECTION --}}
+
+            <div class="mb-3 border-b border-border pb-2">
+
+                <p class="mb-0.5 text-xs font-bold uppercase tracking-wider text-primary-dark">
                     {{ $section->code }}
                 </p>
 
-                <h2 class="text-xl font-bold text-gray-900">
+                <h2 class="text-base font-extrabold leading-snug text-text sm:text-lg">
                     {{ $stepTitles[$section->code] ?? $section->title }}
                 </h2>
+
             </div>
 
-            <div class="space-y-6">
+            <div class="space-y-4">
+
                 @foreach ($section->questions as $question)
+
                     @php
                         $answer = $answers->get($question->id);
 
@@ -127,97 +158,150 @@
                         }
                     @endphp
 
-                    <div>
-                        <p class="mb-2 font-semibold text-gray-800">
+                    <div class="border-b border-border/60 pb-3 last:border-0 last:pb-0">
+
+                        {{-- QUESTION --}}
+
+                        <p class="mb-1.5 text-sm font-bold leading-5 text-text">
                             {{ $question->label }}
                         </p>
 
                         @if ($isMultipleChoice)
+
                             @if (count($displayValues))
-                                <ul class="space-y-2">
+
+                                <ul class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+
                                     @foreach ($displayValues as $displayValue)
-                                        <li class="flex items-start gap-2 text-gray-700">
-                                            <span class="text-indigo-600">•</span>
+
+                                        <li class="flex items-start gap-2 rounded-lg bg-background px-3 py-2 text-sm text-slate-700">
+
+                                            <span class="font-bold text-primary">
+                                                •
+                                            </span>
+
                                             <span>{{ $displayValue }}</span>
+
                                         </li>
+
                                     @endforeach
+
                                 </ul>
+
                             @else
-                                <p class="text-sm italic text-gray-400">
+
+                                <p class="text-xs italic text-muted">
                                     Aucune réponse renseignée.
                                 </p>
+
                             @endif
 
                         @elseif ($question->question_type === 'single_choice')
+
                             @if ($displayValue ?? false)
-                                <p class="text-gray-700">
+
+                                <p class="text-sm leading-5 text-slate-700">
                                     @if ($isCommune && $departmentLabel)
                                         {{ $displayValue }} ({{ $departmentLabel }})
                                     @else
                                         {{ $displayValue }}
                                     @endif
                                 </p>
+
                             @else
-                                <p class="text-sm italic text-gray-400">
+
+                                <p class="text-xs italic text-muted">
                                     Aucune réponse renseignée.
                                 </p>
+
                             @endif
 
                         @else
+
                             @if (filled($value))
-                                <p class="whitespace-pre-line text-gray-700">
+
+                                <p class="whitespace-pre-line text-sm leading-5 text-slate-700">
                                     {{ $value }}
                                 </p>
+
                             @else
-                                <p class="text-sm italic text-gray-400">
+
+                                <p class="text-xs italic text-muted">
                                     Aucune réponse renseignée.
                                 </p>
+
                             @endif
+
                         @endif
+
                     </div>
+
                 @endforeach
+
             </div>
+
         </section>
+
     @endforeach
 
-    {{-- Documents transmis --}}
-    <section class="mb-8 rounded-2xl border border-gray-200 bg-white p-6">
-        <h2 class="mb-4 text-xl font-bold text-gray-900">
+    
+    {{-- DOCUMENTS TRANSMIS --}}
+
+    <section class="rounded-xl border border-border bg-white p-4 shadow-sm">
+
+        <h2 class="mb-3 text-base font-extrabold text-text">
             Documents transmis
         </h2>
 
         @forelse ($documents as $document)
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-100 p-4">
-                <div>
-                    <p class="font-semibold text-gray-800">
+
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2.5">
+
+                <div class="min-w-0">
+
+                    <p class="break-words text-sm font-semibold text-text">
                         {{ $document->original_name }}
                     </p>
 
-                    <p class="text-sm text-gray-500">
+                    <p class="mt-0.5 text-xs text-muted">
                         Document transmis le
                         {{ $document->created_at?->format('d/m/Y') }}
                     </p>
+
                 </div>
 
-                <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                <span class="shrink-0 rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700">
                     Enregistré
                 </span>
+
             </div>
+
         @empty
-            <p class="text-sm text-gray-500">
+
+            <p class="text-sm text-muted">
                 Aucun CV n'a été transmis avec ce diagnostic.
             </p>
+
         @endforelse
+
     </section>
 
-    <div class="flex flex-wrap gap-3">
+</div>
+
+
+    {{-- RETOUR À L'ESPACE DE SUIVI --}}
+
+    <div class="flex flex-wrap gap-2 justify-end">
+
         <a
             href="{{ route('beneficiary.tracking') }}"
-            class="inline-flex items-center rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-700"
+            class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/20"
         >
             Retour à mon espace de suivi
         </a>
+
     </div>
 
 </div>
+
 @endsection

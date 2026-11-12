@@ -27,9 +27,29 @@ class PrimoEntrepreneurController extends Controller
  */
 public function show(Request $request)
 {
+    // 1. Récupérer l'identifiant du parcours
     $journeyId = $request->session()->get('beneficiary_journey_id');
 
+    // 2. Vérifier que l'identifiant existe
+    if (!$journeyId) {
+        return redirect()
+            ->route('beneficiary.information')
+            ->with('error', 'Aucun parcours en cours n’a été trouvé.');
+    }
+
+    // 3. Récupérer le parcours
+    $journey = Journey::find($journeyId);
+
+    // 4. Vérifier que le parcours existe
+    if (!$journey) {
+        return redirect()
+            ->route('beneficiary.information')
+            ->with('error', 'Le parcours demandé est introuvable.');
+    }
+
+    // 5. Vérifier si le parcours est terminé
     if ($journey->isCompleted()) {
+
         $journeyResult = $journey->results()
             ->with(['resultRule', 'questionnaireSession'])
             ->latest('id')
@@ -59,6 +79,7 @@ public function show(Request $request)
             ],
         ]);
     }
+
 
     $beneficiaryId = $request->session()->get('beneficiary_id');
 
