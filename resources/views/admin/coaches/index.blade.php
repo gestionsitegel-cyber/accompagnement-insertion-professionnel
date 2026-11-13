@@ -1,91 +1,96 @@
+
 @extends('layouts.admin')
 
 @section('title', 'Gestion des Affectations de Coachs')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-4">
 
     {{-- En-tête --}}
-    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-white px-5 py-4 shadow-sm md:flex-row md:items-center">
         <div>
-            <h2 class="text-xl font-bold text-gray-900">Affectation des Coachs aux Bénéficiaires</h2>
-            <p class="text-sm text-gray-600">Gérez l'attribution des coachs (rôle coach) aux dossiers bénéficiaires.</p>
+            <h2 class="text-lg font-bold text-text">Affectation des Coachs aux Bénéficiaires</h2>
+            <p class="text-sm text-muted">Gérez l'attribution des coachs (rôle coach) aux dossiers bénéficiaires.</p>
         </div>
-        <div class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-xl text-xs font-semibold">
+        <div class="rounded-xl border border-primary/20 bg-primary-light px-4 py-2 text-xs font-semibold text-primary-dark">
             Coachs actifs disponibles : {{ $coaches->count() }}
         </div>
     </div>
 
     {{-- Tableau des bénéficiaires et de leurs coachs --}}
-    <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-        <table class="min-w-full divide-y divide-gray-200 text-left text-xs">
-            <thead class="bg-gray-50 text-gray-500 font-bold uppercase">
-                <tr>
-                    <th class="px-6 py-3">Bénéficiaire</th>
-                    <th class="px-6 py-3">Contact</th>
-                    <th class="px-6 py-3">Coach Actuel</th>
-                    <th class="px-6 py-3 text-right">Action / Assigner</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 bg-white">
-                @forelse($beneficiaries as $beneficiary)
-                    @php
-                        $activeAssignment = $beneficiary->coachAssignments->where('status', \App\Models\CoachAssignment::STATUS_ACTIVE)->first();
-                    @endphp
-                    <tr class="hover:bg-gray-50 transition">
-                        <td class="px-6 py-4 font-bold text-gray-900">
-                            {{ $beneficiary->name ?? ($beneficiary->first_name . ' ' . $beneficiary->last_name) }}
-                        </td>
-                        <td class="px-6 py-4 text-gray-500">
-                            {{ $beneficiary->email ?? 'Aucun' }}
-                        </td>
-                        <td class="px-6 py-4">
-                            @if($activeAssignment && $activeAssignment->coach)
-                                <span class="font-semibold text-gray-900 bg-gray-100 px-2.5 py-1 rounded-lg">
-                                    {{ $activeAssignment->coach->name }}
-                                </span>
-                            @else
-                                <span class="text-orange-600 font-semibold italic">Aucun coach assigné</span>
-                            @endif
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <form action="{{ route('admin.coaches.assign', $beneficiary) }}" method="POST" class="inline-flex items-center gap-2 justify-end">
-                                @csrf
-                                <select name="coach_id" required class="rounded-lg border border-gray-300 px-2 py-1 text-xs bg-white">
-                                    <option value="">Choisir un coach...</option>
-                                    @foreach($coaches as $coach)
-                                        <option value="{{ $coach->id }}" {{ ($activeAssignment && $activeAssignment->coach_id === $coach->id) ? 'selected' : '' }}>
-                                            {{ $coach->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition">
-                                    Assigner
-                                </button>
-                            </form>
-
-                            @if($activeAssignment)
-                                <form action="{{ route('admin.coaches.unassign', $activeAssignment) }}" method="POST" class="inline-block ml-1" onsubmit="return confirm('Retirer ce coach du suivi ?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-800 text-[11px] font-semibold underline">
-                                        Retirer
-                                    </button>
-                                </form>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
+    <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-border text-left text-xs">
+                <thead class="bg-background font-bold uppercase text-muted">
                     <tr>
-                        <td colspan="4" class="px-6 py-8 text-center text-gray-500">
-                            Aucun bénéficiaire enregistré pour le moment.
-                        </td>
+                        <th class="whitespace-nowrap px-5 py-3">Bénéficiaire</th>
+                        <th class="whitespace-nowrap px-5 py-3">Contact</th>
+                        <th class="whitespace-nowrap px-5 py-3">Coach Actuel</th>
+                        <th class="whitespace-nowrap px-5 py-3 text-right">Action / Assigner</th>
                     </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="divide-y divide-border bg-white">
+                    @forelse($beneficiaries as $beneficiary)
+                        @php
+                            $activeAssignment = $beneficiary->coachAssignments->where('status', \App\Models\CoachAssignment::STATUS_ACTIVE)->first();
+                        @endphp
+                        <tr class="transition hover:bg-background">
+                            <td class="px-5 py-3 font-bold text-text">
+                                {{ $beneficiary->name ?? ($beneficiary->first_name . ' ' . $beneficiary->last_name) }}
+                            </td>
+                            <td class="px-5 py-3 text-muted">
+                                {{ $beneficiary->email ?? 'Aucun' }}
+                            </td>
+                            <td class="px-5 py-3">
+                                @if($activeAssignment && $activeAssignment->coach)
+                                    <span class="inline-flex rounded-lg border border-border bg-background px-2.5 py-1 font-semibold text-text">
+                                        {{ $activeAssignment->coach->name }}
+                                    </span>
+                                @else
+                                    <span class="font-semibold italic text-orange-600">Aucun coach assigné</span>
+                                @endif
+                            </td>
+                            <td class="px-5 py-3 text-right">
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <form action="{{ route('admin.coaches.assign', $beneficiary) }}" method="POST" class="inline-flex items-center justify-end gap-2">
+                                        @csrf
+                                        <select name="coach_id" required class="max-w-48 rounded-lg border border-border bg-white px-2 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary">
+                                            <option value="">Choisir un coach...</option>
+                                            @foreach($coaches as $coach)
+                                                <option value="{{ $coach->id }}" {{ ($activeAssignment && $activeAssignment->coach_id === $coach->id) ? 'selected' : '' }}>
+                                                    {{ $coach->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <button type="submit" class="rounded-lg bg-primary px-3 py-2 font-semibold text-white transition hover:bg-primary-dark">
+                                            Assigner
+                                        </button>
+                                    </form>
 
-        <div class="px-6 py-4 border-t border-gray-200">
+                                    @if($activeAssignment)
+                                        <form action="{{ route('admin.coaches.unassign', $activeAssignment) }}" method="POST" class="inline-block" onsubmit="return confirm('Retirer ce coach du suivi ?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-[11px] font-semibold text-red-600 underline transition hover:text-red-800">
+                                                Retirer
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="px-5 py-8 text-center text-muted">
+                                Aucun bénéficiaire enregistré pour le moment.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="border-t border-border px-5 py-3">
             {{ $beneficiaries->links() }}
         </div>
     </div>

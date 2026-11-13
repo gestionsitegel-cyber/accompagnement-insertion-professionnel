@@ -291,8 +291,8 @@ Route::prefix('admin/settings')->name('admin.settings.')->middleware(['auth', 'a
 
 
 Route::prefix('coach')->name('coach.')->middleware(['auth', 'coach'])->group(function () {
-    Route::get('/beneficiaries', [\App\Http\Controllers\Coach\BeneficiaryController::class, 'index'])->name('beneficiaries.index');
-    Route::get('/beneficiaries/{beneficiary}', [\App\Http\Controllers\Coach\BeneficiaryController::class, 'show'])->name('beneficiaries.show');
+    Route::get('/beneficiaries', [\App\Http\Controllers\Coach\CoachBeneficiaryController::class, 'index'])->name('beneficiaries.index');
+    Route::get('/beneficiaries/{beneficiary}', [\App\Http\Controllers\Coach\CoachBeneficiaryController::class, 'show'])->name('beneficiaries.show');
 
     Route::post('/beneficiaries/{beneficiary}/follow-ups', [\App\Http\Controllers\Coach\FollowUpController::class, 'store'])->name('follow-ups.store');
     Route::post('/beneficiaries/{beneficiary}/actions', [\App\Http\Controllers\Coach\CoachingActionController::class, 'store'])->name('actions.store');
@@ -318,12 +318,32 @@ Route::prefix('coach')->name('coach.')->middleware(['auth', 'coach'])->group(fun
     Route::put('/followups/{followUp}', [App\Http\Controllers\Coach\FollowUpController::class, 'update'])->name('followups.update');
 
     // 3. Rapports (Reports)
-Route::get('/reports', [App\Http\Controllers\Coach\ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports', [App\Http\Controllers\Coach\ReportController::class, 'index'])->name('reports.index');
     Route::post('/beneficiaries/{beneficiary}/reports', [App\Http\Controllers\Coach\ReportController::class, 'store'])->name('reports.store');
     Route::get('/reports/{report}', [App\Http\Controllers\Coach\ReportController::class, 'show'])->name('reports.show');
     Route::get('/reports/{report}/edit', [App\Http\Controllers\Coach\ReportController::class, 'edit'])->name('reports.edit');
     Route::put('/reports/{report}', [App\Http\Controllers\Coach\ReportController::class, 'update'])->name('reports.update');
+
+    Route::get(
+        '/beneficiaires/{beneficiary}/documents/{document}/voir',
+        [App\Http\Controllers\Coach\CoachBeneficiaryController::class, 'viewDocument']
+    )->name('beneficiaries.documents.view');
+
+    Route::get(
+        '/beneficiaires/{beneficiary}/documents/{document}/telecharger',
+        [App\Http\Controllers\Coach\CoachBeneficiaryController::class, 'downloadDocument']
+    )->name('beneficiaries.documents.download');
+
 });
+
+
+
+Route::post(
+    '/orientation/confirmer-copie-reference',
+    [BeneficiaryJourneyController::class, 'confirmReferenceCopy']
+)->name('beneficiary.orientation.reference.confirm');
+
+
 
 
 

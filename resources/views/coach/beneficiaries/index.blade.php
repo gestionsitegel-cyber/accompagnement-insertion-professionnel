@@ -1,66 +1,98 @@
-@extends('layouts.coach') {{-- Ou layouts.coach selon ton layout global --}}
+@extends('layouts.coach')
 
 @section('title', 'Mes Bénéficiaires Assignés')
 
 @section('content')
-<div class="space-y-6">
-    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="space-y-5">
+
+    {{-- En-tête et recherche --}}
+    <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-white p-5 shadow-sm md:flex-row md:items-center">
         <div>
-            <h2 class="text-xl font-bold text-gray-900">Mes Bénéficiaires</h2>
-            <p class="text-sm text-gray-600">Liste des porteurs de projets et bénéficiaires sous votre accompagnement.</p>
+            <h2 class="text-lg font-bold text-text">Mes Bénéficiaires</h2>
+            <p class="mt-1 text-xs text-muted">
+                Liste des porteurs de projets et bénéficiaires sous votre accompagnement.
+            </p>
         </div>
 
-        <form action="{{ route('coach.beneficiaries.index') }}" method="GET" class="flex gap-2 w-full md:w-auto">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Rechercher par nom, téléphone..." class="rounded-lg border border-gray-300 px-3 py-1.5 text-xs bg-white w-full md:w-64">
-            <button type="submit" class="px-3 py-1.5 bg-gray-900 text-white text-xs font-semibold rounded-lg">Filtrer</button>
+        <form action="{{ route('coach.beneficiaries.index') }}" method="GET" class="flex w-full gap-2 md:w-auto">
+            <input
+                type="text"
+                name="search"
+                value="{{ request('search') }}"
+                placeholder="Rechercher par nom, téléphone..."
+                class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary md:w-64"
+            >
+
+            <button
+                type="submit"
+                class="shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary-dark"
+            >
+                Filtrer
+            </button>
         </form>
     </div>
 
-    <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-        <table class="min-w-full divide-y divide-gray-200 text-left text-xs">
-            <thead class="bg-gray-50 text-gray-500 font-bold uppercase">
-                <tr>
-                    <th class="px-6 py-3">Bénéficiaire</th>
-                    <th class="px-6 py-3">Téléphone / Email</th>
-                    <th class="px-6 py-3">Entreprise / Projet</th>
-                    <th class="px-6 py-3">Statut</th>
-                    <th class="px-6 py-3 text-right">Actions</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 bg-white">
-                @forelse($beneficiaries as $beneficiary)
-                    <tr class="hover:bg-gray-50 transition">
-                        <td class="px-6 py-4 font-bold text-gray-900">
-                            {{ $beneficiary->last_name }} {{ $beneficiary->first_name }}
-                        </td>
-                        <td class="px-6 py-4 text-gray-600">
-                            {{ $beneficiary->phone }}<br>
-                            <span class="text-gray-400">{{ $beneficiary->email }}</span>
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $beneficiary->entreprise->name ?? 'Aucune entreprise enregistrée' }}
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex rounded-full px-2.5 py-1 font-semibold bg-green-100 text-green-800">
-                                {{ ucfirst($beneficiary->status) }}
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <a href="{{ route('coach.beneficiaries.show', $beneficiary) }}" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold rounded-lg transition">
-                                Ouvrir le dossier 360°
-                            </a>
-                        </td>
-                    </tr>
-                @empty
+    {{-- Tableau des bénéficiaires --}}
+    <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-border text-left text-xs">
+                <thead class="bg-background text-[10px] font-bold uppercase tracking-wider text-muted">
                     <tr>
-                        <td colspan="5" class="px-6 py-8 text-center text-gray-500">
-                            Aucun bénéficiaire ne vous est actuellement assigné.
-                        </td>
+                        <th class="whitespace-nowrap px-5 py-3">Bénéficiaire</th>
+                        <th class="whitespace-nowrap px-5 py-3">Téléphone / Email</th>
+                        <th class="whitespace-nowrap px-5 py-3">Entreprise / Projet</th>
+                        <th class="whitespace-nowrap px-5 py-3">Statut</th>
+                        <th class="whitespace-nowrap px-5 py-3 text-right">Actions</th>
                     </tr>
-                @endforelse
-            </tbody>
-        </table>
-        <div class="px-6 py-4 border-t border-gray-200">
+                </thead>
+
+                <tbody class="divide-y divide-border bg-white">
+                    @forelse($beneficiaries as $beneficiary)
+                        <tr class="transition hover:bg-primary-light/40">
+                            <td class="whitespace-nowrap px-5 py-4 font-bold text-text">
+                                {{ $beneficiary->last_name }} {{ $beneficiary->first_name }}
+                            </td>
+
+                            <td class="px-5 py-4 text-text">
+                                <div>{{ $beneficiary->phone }}</div>
+                                <span class="mt-1 block text-[11px] text-muted">
+                                    {{ $beneficiary->email }}
+                                </span>
+                            </td>
+
+                            <td class="px-5 py-4 text-text">
+                                {{ $beneficiary->entreprise->name ?? 'Aucune entreprise enregistrée' }}
+                            </td>
+
+                            <td class="whitespace-nowrap px-5 py-4">
+                                <span class="inline-flex rounded-full bg-primary-light px-2.5 py-1 text-[10px] font-semibold text-primary-dark">
+                                    {{ ucfirst($beneficiary->status) }}
+                                </span>
+                            </td>
+
+                            <td class="whitespace-nowrap px-5 py-4 text-right">
+                                <a
+                                    href="{{ route('coach.beneficiaries.show', $beneficiary) }}"
+                                    class="inline-flex items-center rounded-lg border border-primary/20 bg-primary-light px-3 py-2 text-[11px] font-semibold text-primary-dark transition hover:border-primary hover:bg-primary hover:text-white"
+                                >
+                                    Ouvrir le dossier
+                                </a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-5 py-10 text-center">
+                                <p class="text-xs font-medium text-text">
+                                    Aucun bénéficiaire ne vous est actuellement assigné.
+                                </p>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="border-t border-border px-5 py-4">
             {{ $beneficiaries->links() }}
         </div>
     </div>

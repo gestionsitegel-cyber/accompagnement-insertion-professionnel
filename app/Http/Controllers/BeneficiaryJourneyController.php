@@ -265,8 +265,19 @@ class BeneficiaryJourneyController extends Controller
      */
     public function orientation(Request $request): JsonResponse
     {
-        $beneficiaryId = $request->session()->get('beneficiary_id');
-        $journeyId = $request->session()->get('beneficiary_journey_id');
+
+    $beneficiaryId = $request->session()->get('beneficiary_id');
+$journeyId = $request->session()->get('beneficiary_journey_id');
+
+$referenceCopySessionKey = "reference_copy_confirmed_{$beneficiaryId}_{$journeyId}";
+
+if (!$request->session()->get($referenceCopySessionKey, false)) {
+    return response()->json([
+        'success' => false,
+        'message' => 'Veuillez d’abord copier votre référence de dossier.',
+    ], 403);
+}
+
 
         if (!$beneficiaryId || !$journeyId) {
             return response()->json([
@@ -822,14 +833,80 @@ class BeneficiaryJourneyController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('pages.beneficiary.orientation', [
-            'journey' => $journey,
-            'questionnaire' => $questionnaire,
-            'version' => $version,
-            'sections' => $sections,
-            'previousAnswers' => $previousAnswers,
-        ]);
+            /*
+ * Vérifier si le bénéficiaire a déjà copié sa référence
+ * pour ce parcours précis.
+ */
+$referenceCopySessionKey = "reference_copy_confirmed_{$beneficiary->id}_{$journey->id}";
+
+$referenceCopied = $request->session()->get(
+    $referenceCopySessionKey,
+    false
+);
+
+return view('pages.beneficiary.orientation', [
+    'beneficiary' => $beneficiary,
+    'journey' => $journey,
+    'questionnaire' => $questionnaire,
+    'version' => $version,
+    'sections' => $sections,
+    'previousAnswers' => $previousAnswers,
+    'referenceCopied' => $referenceCopied,
+]);
+
+
     }
+
+
+
+    /**
+ * Confirme la copie de la référence du dossier.
+ */
+public function confirmReferenceCopy(Request $request): JsonResponse
+{
+    $beneficiaryId = $request->session()->get('beneficiary_id');
+    $journeyId = $request->session()->get('beneficiary_journey_id');
+
+    if (!$beneficiaryId || !$journeyId) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Votre session a expiré. Veuillez reprendre votre parcours.',
+        ], 403);
+    }
+
+    $journey = Journey::query()
+        ->where('id', $journeyId)
+        ->where('beneficiary_id', $beneficiaryId)
+        ->first();
+
+    if (!$journey || !in_array($journey->status, [
+        Journey::STATUS_DRAFT,
+        Journey::STATUS_IN_PROGRESS,
+    ], true)) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Votre parcours est indisponible.',
+        ], 403);
+    }
+
+    $beneficiary = Beneficiary::find($beneficiaryId);
+
+    if (!$beneficiary || !$beneficiary->reference) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Référence de dossier introuvable.',
+        ], 404);
+    }
+
+    $sessionKey = "reference_copy_confirmed_{$beneficiaryId}_{$journeyId}";
+
+    $request->session()->put($sessionKey, true);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Votre référence a été copiée. Vous pouvez continuer.',
+    ]);
+}
 
 
     /**

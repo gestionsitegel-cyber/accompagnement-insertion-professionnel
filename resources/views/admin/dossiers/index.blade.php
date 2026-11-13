@@ -1,51 +1,54 @@
+
 @extends('layouts.admin')
 
 @section('title', 'Gestion des Dossiers Administratifs')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-4">
 
     {{-- En-tête, Recherche & Bouton d'export --}}
-    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="space-y-4 rounded-2xl border border-border bg-white p-5 shadow-sm">
+        <div class="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
             <div>
-                <h2 class="text-xl font-bold text-gray-900">Suivi des Dossiers Administratifs</h2>
-                <p class="text-sm text-gray-600">Gérez le cycle de vie des dossiers et l'accompagnement des bénéficiaires.</p>
+                <h2 class="text-lg font-bold text-text">Suivi des Dossiers Administratifs</h2>
+                <p class="text-sm text-muted">Gérez le cycle de vie des dossiers et l'accompagnement des bénéficiaires.</p>
             </div>
 
-            <div class="flex items-center gap-3 w-full md:w-auto">
+            <div class="flex w-full flex-col gap-2 sm:flex-row md:w-auto">
                 {{-- Bouton Export CSV --}}
-                <a href="{{ route('admin.dossiers.export', request()->all()) }}" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <a href="{{ route('admin.dossiers.export', request()->all()) }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-dark">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     Exporter (CSV)
                 </a>
 
                 {{-- Recherche --}}
-                <form action="{{ route('admin.dossiers.index') }}" method="GET" class="flex gap-2 w-full md:w-auto">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Rechercher par nom, prénom ou email..." class="rounded-lg border border-gray-300 px-3 py-1.5 text-xs bg-white w-full md:w-48">
+                <form action="{{ route('admin.dossiers.index') }}" method="GET" class="flex w-full gap-2 md:w-auto">
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Rechercher par nom, prénom ou email..." class="w-full rounded-lg border border-border bg-white px-3 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary md:w-48">
                     @if(request('status'))
                         <input type="hidden" name="status" value="{{ request('status') }}">
                     @endif
-                    <button type="submit" class="px-3 py-1.5 bg-gray-900 text-white text-xs font-semibold rounded-lg">Filtrer</button>
+                    <button type="submit" class="rounded-lg bg-primary-dark px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary">
+                        Filtrer
+                    </button>
                 </form>
             </div>
         </div>
 
         {{-- Onglets de filtres par statut --}}
-        <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
-            <a href="{{ route('admin.dossiers.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ !request('status') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
+        <div class="flex flex-wrap gap-2 border-t border-border pt-3">
+            <a href="{{ route('admin.dossiers.index') }}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {{ !request('status') ? 'bg-primary text-white' : 'border border-border bg-background text-text hover:border-primary hover:bg-primary-light hover:text-primary-dark' }}">
                 Tous ({{ $counts['all'] }})
             </a>
-            <a href="{{ route('admin.dossiers.index', ['status' => 'transmitted']) }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request('status') === 'transmitted' ? 'bg-indigo-600 text-white' : 'bg-yellow-50 text-yellow-800 border border-yellow-200' }}">
+            <a href="{{ route('admin.dossiers.index', ['status' => 'transmitted']) }}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {{ request('status') === 'transmitted' ? 'bg-primary text-white' : 'border border-yellow-200 bg-yellow-50 text-yellow-800' }}">
                 Transmis ({{ $counts['transmitted'] }})
             </a>
-            <a href="{{ route('admin.dossiers.index', ['status' => 'under_review']) }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request('status') === 'under_review' ? 'bg-indigo-600 text-white' : 'bg-blue-50 text-blue-800 border border-blue-200' }}">
+            <a href="{{ route('admin.dossiers.index', ['status' => 'under_review']) }}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {{ request('status') === 'under_review' ? 'bg-primary text-white' : 'border border-blue-200 bg-blue-50 text-blue-800' }}">
                 En prise en charge / Actif ({{ $counts['under_review'] }})
             </a>
-            <a href="{{ route('admin.dossiers.index', ['status' => 'additional_information_requested']) }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request('status') === 'additional_information_requested' ? 'bg-indigo-600 text-white' : 'bg-orange-50 text-orange-800 border border-orange-200' }}">
+            <a href="{{ route('admin.dossiers.index', ['status' => 'additional_information_requested']) }}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {{ request('status') === 'additional_information_requested' ? 'bg-primary text-white' : 'border border-orange-200 bg-orange-50 text-orange-800' }}">
                 Complément demandé ({{ $counts['additional_information_requested'] }})
             </a>
-            <a href="{{ route('admin.dossiers.index', ['status' => 'processed']) }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request('status') === 'processed' ? 'bg-indigo-600 text-white' : 'bg-green-50 text-green-800 border border-green-200' }}">
+            <a href="{{ route('admin.dossiers.index', ['status' => 'processed']) }}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {{ request('status') === 'processed' ? 'bg-primary text-white' : 'border border-green-200 bg-green-50 text-green-800' }}">
                 Traité / Clôturé ({{ $counts['processed'] }})
             </a>
         </div>
@@ -56,10 +59,10 @@
         @csrf
 
         {{-- Barre d'actions groupées --}}
-        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 mb-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-gray-700">Action en masse :</span>
-                <select name="new_status" required class="rounded-lg border border-gray-300 px-2.5 py-1.5 bg-white">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-text">Action en masse :</span>
+                <select name="new_status" required class="rounded-lg border border-border bg-white px-2.5 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">Changer le statut des dossiers sélectionnés vers...</option>
                     <option value="transmitted">Transmis</option>
                     <option value="under_review">En prise en charge</option>
@@ -67,77 +70,79 @@
                     <option value="processed">Traité & Clôturé</option>
                 </select>
             </div>
-            <button type="submit" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm transition" onclick="return confirm('Mettre à jour le statut des dossiers sélectionnés ?');">
+            <button type="submit" class="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-dark" onclick="return confirm('Mettre à jour le statut des dossiers sélectionnés ?');">
                 Appliquer à la sélection
             </button>
         </div>
 
         {{-- Tableau des dossiers --}}
-        <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-            <table class="min-w-full divide-y divide-gray-200 text-left text-xs">
-                <thead class="bg-gray-50 text-gray-500 font-bold uppercase">
-                    <tr>
-                        <th class="px-4 py-3 w-10">
-                            <input type="checkbox" id="selectAll" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" onclick="toggleAll(this)">
-                        </th>
-                        <th class="px-6 py-3">Bénéficiaire</th>
-                        <th class="px-6 py-3">Parcours / Diagnostic</th>
-                        <th class="px-6 py-3">Statut Actuel</th>
-                        <th class="px-6 py-3">Transmis le</th>
-                        <th class="px-6 py-3 text-right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200 bg-white">
-                    @forelse($dossiers as $dossier)
-                        @php
-                            $beneficiary = $dossier->journey?->beneficiary;
-                            $fullName = $beneficiary ? "{$beneficiary->last_name} {$beneficiary->first_name}" : 'Aucun';
-                            $questionnaireName = $dossier->journey?->questionnaireVersion?->questionnaire?->name ?? 'Aucun';
-                        @endphp
-                        <tr class="hover:bg-gray-50 transition">
-                            <td class="px-4 py-4">
-                                <input type="checkbox" name="selected_dossiers[]" value="{{ $dossier->id }}" class="dossier-checkbox rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                            </td>
-                            <td class="px-6 py-4">
-                                <div class="font-bold text-gray-900">{{ $fullName }}</div>
-                                <div class="text-gray-500">{{ $beneficiary->email ?? 'Aucun' }}</div>
-                            </td>
-                            <td class="px-6 py-4 font-medium text-gray-800">
-                                {{ $questionnaireName }}
-                            </td>
-                            <td class="px-6 py-4">
-                                @php
-                                    $badgeColors = [
-                                        'transmitted' => 'bg-yellow-100 text-yellow-800',
-                                        'under_review' => 'bg-blue-100 text-blue-800',
-                                        'additional_information_requested' => 'bg-orange-100 text-orange-800',
-                                        'processed' => 'bg-green-100 text-green-800',
-                                    ];
-                                @endphp
-                                <span class="inline-flex rounded-full px-2.5 py-1 font-semibold {{ $badgeColors[$dossier->status] ?? 'bg-gray-100 text-gray-800' }}">
-                                    {{ ucfirst(str_replace('_', ' ', $dossier->status)) }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 text-gray-500">
-                                {{ $dossier->transmitted_at?->format('d/m/Y H:i') ?? $dossier->created_at->format('d/m/Y H:i') }}
-                            </td>
-                            <td class="px-6 py-4 text-right">
-                                <a href="{{ route('admin.dossiers.show', $dossier) }}" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold rounded-lg transition">
-                                    Gérer le dossier
-                                </a>
-                            </td>
-                        </tr>
-                    @empty
+        <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-border text-left text-xs">
+                    <thead class="bg-background font-bold uppercase text-muted">
                         <tr>
-                            <td colspan="6" class="px-6 py-8 text-center text-gray-500">
-                                Aucun dossier administratif trouvé pour ce filtre.
-                            </td>
+                            <th class="w-10 px-4 py-3">
+                                <input type="checkbox" id="selectAll" class="rounded border-border text-primary focus:ring-primary" onclick="toggleAll(this)">
+                            </th>
+                            <th class="whitespace-nowrap px-5 py-3">Bénéficiaire</th>
+                            <th class="whitespace-nowrap px-5 py-3">Parcours / Diagnostic</th>
+                            <th class="whitespace-nowrap px-5 py-3">Statut Actuel</th>
+                            <th class="whitespace-nowrap px-5 py-3">Transmis le</th>
+                            <th class="whitespace-nowrap px-5 py-3 text-right">Actions</th>
                         </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-border bg-white">
+                        @forelse($dossiers as $dossier)
+                            @php
+                                $beneficiary = $dossier->journey?->beneficiary;
+                                $fullName = $beneficiary ? "{$beneficiary->last_name} {$beneficiary->first_name}" : 'Aucun';
+                                $questionnaireName = $dossier->journey?->questionnaireVersion?->questionnaire?->name ?? 'Aucun';
+                            @endphp
+                            <tr class="transition hover:bg-background">
+                                <td class="px-4 py-3">
+                                    <input type="checkbox" name="selected_dossiers[]" value="{{ $dossier->id }}" class="dossier-checkbox rounded border-border text-primary focus:ring-primary">
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="font-bold text-text">{{ $fullName }}</div>
+                                    <div class="text-muted">{{ $beneficiary->email ?? 'Aucun' }}</div>
+                                </td>
+                                <td class="px-5 py-3 font-medium text-text">
+                                    {{ $questionnaireName }}
+                                </td>
+                                <td class="px-5 py-3">
+                                    @php
+                                        $badgeColors = [
+                                            'transmitted' => 'bg-yellow-100 text-yellow-800',
+                                            'under_review' => 'bg-blue-100 text-blue-800',
+                                            'additional_information_requested' => 'bg-orange-100 text-orange-800',
+                                            'processed' => 'bg-green-100 text-green-800',
+                                        ];
+                                    @endphp
+                                    <span class="inline-flex rounded-full px-2.5 py-1 font-semibold {{ $badgeColors[$dossier->status] ?? 'bg-background text-muted' }}">
+                                        {{ ucfirst(str_replace('_', ' ', $dossier->status)) }}
+                                    </span>
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-3 text-muted">
+                                    {{ $dossier->transmitted_at?->format('d/m/Y H:i') ?? $dossier->created_at->format('d/m/Y H:i') }}
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-3 text-right">
+                                    <a href="{{ route('admin.dossiers.show', $dossier) }}" class="inline-flex rounded-lg border border-primary/20 bg-primary-light px-3 py-1.5 font-semibold text-primary-dark transition hover:bg-primary hover:text-white">
+                                        Gérer le dossier
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="px-5 py-8 text-center text-muted">
+                                    Aucun dossier administratif trouvé pour ce filtre.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
 
-            <div class="px-6 py-4 border-t border-gray-200">
+            <div class="border-t border-border px-5 py-3">
                 {{ $dossiers->links() }}
             </div>
         </div>
