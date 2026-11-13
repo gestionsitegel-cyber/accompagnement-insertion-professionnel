@@ -19,7 +19,7 @@
 
             <div class="leading-tight">
                 <span class="block text-lg font-extrabold tracking-tight text-primary-dark">
-                    GEL SUD
+                    GEL SUD BENIN
                 </span>
                 <span class="text-[10px] font-bold uppercase tracking-[2px] text-muted">
                     Bénin · Accompagnement
