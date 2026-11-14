@@ -10,7 +10,7 @@ class QuestionnaireVersionController extends Controller
 {
     /**
      * Active une version et désactive les autres versions
-     * du même questionnaire
+     * du même questionnaire.
      */
     public function activate(QuestionnaireVersion $version)
     {
