@@ -24,11 +24,22 @@ class PrimoDiagnosticController extends Controller
             'versions.resultRules'
         ])->where('code', 'primo_entrepreneur')->firstOrFail();
 
-        $activeVersion = $questionnaire->versions->firstWhere('status', 'draft') 
-                      ?? $questionnaire->versions->firstWhere('status', 'active') 
-                      ?? $questionnaire->versions->first();
+        $draftVersion = $questionnaire->versions
+            ->firstWhere('status', 'draft');
 
-        return view('admin.primo.index', compact('questionnaire', 'activeVersion'));
+        $activeVersion = $questionnaire->versions
+            ->firstWhere('status', 'active');
+
+        $selectedVersion = $draftVersion
+            ?? $activeVersion
+            ?? $questionnaire->versions->first();
+
+        return view('admin.primo.index', compact(
+            'questionnaire',
+            'draftVersion',
+            'activeVersion',
+            'selectedVersion'
+        ));
     }
 
     /**

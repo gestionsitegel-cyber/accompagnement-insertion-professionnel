@@ -24,11 +24,22 @@ class Business360Controller extends Controller
             'versions.resultRules'
         ])->where('code', 'business_360')->firstOrFail();
 
-        $activeVersion = $questionnaire->versions->firstWhere('status', 'draft') 
-                      ?? $questionnaire->versions->firstWhere('status', 'active') 
-                      ?? $questionnaire->versions->first();
+        $draftVersion = $questionnaire->versions
+            ->firstWhere('status', 'draft');
 
-        return view('admin.business360.index', compact('questionnaire', 'activeVersion'));
+        $activeVersion = $questionnaire->versions
+            ->firstWhere('status', 'active');
+
+        $selectedVersion = $draftVersion
+            ?? $activeVersion
+            ?? $questionnaire->versions->first();
+
+        return view('admin.business360.index', compact(
+            'questionnaire',
+            'draftVersion',
+            'activeVersion',
+            'selectedVersion'
+        ));
     }
 
     /**

@@ -23,9 +23,15 @@ class ProfessionalDiagnosticController extends Controller
             'versions.sections.questions.options'
         ])->where('code', 'professional_diagnostic')->firstOrFail();
 
-        $activeVersion = $questionnaire->versions->firstWhere('status', 'draft') 
-                      ?? $questionnaire->versions->firstWhere('status', 'active') 
-                      ?? $questionnaire->versions->first();
+        $draftVersion = $questionnaire->versions
+            ->firstWhere('status', 'draft');
+
+        $activeVersion = $questionnaire->versions
+            ->firstWhere('status', 'active');
+
+        $selectedVersion = $draftVersion
+            ?? $activeVersion
+            ?? $questionnaire->versions->first();
 
         // Récupération des options de départements (PRO_1_7_DEPARTMENT) pour alimenter les listes déroulantes de rattachement des communes
         $departmentOptions = QuestionOption::whereHas('question', function ($q) use ($activeVersion) {
@@ -33,7 +39,13 @@ class ProfessionalDiagnosticController extends Controller
               ->whereHas('section', fn($sec) => $sec->where('questionnaire_version_id', $activeVersion?->id));
         })->get();
 
-        return view('admin.professional.index', compact('questionnaire', 'activeVersion', 'departmentOptions'));
+        return view('admin.professional.index', compact(
+            'questionnaire',
+            'draftVersion',
+            'activeVersion',
+            'selectedVersion',
+            'departmentOptions'
+        ));
     }
 
     /**

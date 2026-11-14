@@ -10,6 +10,8 @@ use App\Http\Controllers\ProfessionalDiagnosticController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminSettingsController;
 
+use App\Http\Controllers\Admin\QuestionnaireVersionController;
+
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Coach\CoachDashboardController;
 
@@ -177,6 +179,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/dossiers/{dossier}', [\App\Http\Controllers\Admin\AdministrativeDossierController::class, 'show'])->name('dossiers.show');
     Route::put('/dossiers/{dossier}/status', [\App\Http\Controllers\Admin\AdministrativeDossierController::class, 'updateStatus'])->name('dossiers.updateStatus');
 
+    Route::post(
+        '/questionnaire-versions/{version}/activate',
+        [QuestionnaireVersionController::class, 'activate']
+    )->name('questionnaire-versions.activate');
 
 });
 
@@ -347,6 +353,7 @@ Route::post(
 
 
 
+// BEN-20261114-L3ER7L
 
 
 // Étape 4 : L'Espace de travail de l'administration (gestion et traitement des dossiers transmis).

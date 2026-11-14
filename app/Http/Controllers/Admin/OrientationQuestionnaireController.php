@@ -22,11 +22,22 @@ class OrientationQuestionnaireController extends Controller
             'versions.sections.questions.options'
         ])->where('code', 'orientation')->firstOrFail();
 
-        $activeVersion = $questionnaire->versions->firstWhere('status', 'draft') 
-                      ?? $questionnaire->versions->firstWhere('status', 'active') 
-                      ?? $questionnaire->versions->first();
+        $draftVersion = $questionnaire->versions
+            ->firstWhere('status', 'draft');
 
-        return view('admin.orientation.index', compact('questionnaire', 'activeVersion'));
+        $activeVersion = $questionnaire->versions
+            ->firstWhere('status', 'active');
+
+        $selectedVersion = $draftVersion
+            ?? $activeVersion
+            ?? $questionnaire->versions->first();
+
+        return view('admin.orientation.index', compact(
+            'questionnaire',
+            'draftVersion',
+            'activeVersion',
+            'selectedVersion'
+        ));
     }
 
     /**

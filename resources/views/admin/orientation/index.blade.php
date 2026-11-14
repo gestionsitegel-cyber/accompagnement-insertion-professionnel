@@ -7,26 +7,60 @@
 <div class="space-y-4">
 
     {{-- En-tête avec gestion des versions --}}
-    <div class="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-white px-5 py-4 shadow-sm md:flex-row md:items-center">
-        <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-lg font-bold text-text">{{ $questionnaire->name }}</h2>
-                <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $activeVersion->status === 'active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' }}">
-                    v{{ $activeVersion->version }} ({{ ucfirst($activeVersion->status) }})
-                </span>
-            </div>
-            <p class="mt-1 text-sm text-muted">{{ $questionnaire->description }}</p>
+
+<div class="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-white px-5 py-4 shadow-sm md:flex-row md:items-center">
+    <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-lg font-bold text-text">
+                {{ $questionnaire->name }}
+            </h2>
+
+            <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold
+                {{ $selectedVersion->status === 'active'
+                    ? 'bg-green-100 text-green-800'
+                    : ($selectedVersion->status === 'draft'
+                        ? 'bg-yellow-100 text-yellow-800'
+                        : 'bg-gray-100 text-gray-700') }}">
+                v{{ $selectedVersion->version }}
+                ({{ ucfirst($selectedVersion->status) }})
+            </span>
         </div>
 
-        <div class="shrink-0">
-            <form action="{{ route('admin.orientation.versions.duplicate', $activeVersion) }}" method="POST">
+        <p class="mt-1 text-sm text-muted">
+            {{ $questionnaire->description }}
+        </p>
+    </div>
+
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
+        @if ($selectedVersion->status === 'draft')
+            <form action="{{ route('admin.questionnaire-versions.activate', $selectedVersion) }}"
+                  method="POST"
+                  onsubmit="return confirm('Voulez-vous vraiment activer cette version ?');">
                 @csrf
-                <button type="submit" class="rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-text shadow-sm transition hover:border-primary hover:bg-primary-light hover:text-primary-dark">
-                    + Nouvelle version (Brouillon)
+
+                <button type="submit"
+                    class="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700">
+                    Activer cette version
                 </button>
             </form>
-        </div>
+        @elseif ($selectedVersion->status === 'active')
+            <span class="rounded-lg bg-green-50 px-4 py-2 text-sm font-semibold text-green-700">
+                Version actuellement active
+            </span>
+        @endif
+
+        <form action="{{ route('admin.orientation.versions.duplicate', $selectedVersion) }}"
+              method="POST">
+            @csrf
+
+            <button type="submit"
+                class="rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-text shadow-sm transition hover:border-primary hover:bg-primary-light hover:text-primary-dark">
+                + Nouvelle version (Brouillon)
+            </button>
+        </form>
     </div>
+</div>
+
 
     {{-- Ajout d'une Section --}}
     <div class="rounded-2xl border border-border bg-white p-4 shadow-sm">
