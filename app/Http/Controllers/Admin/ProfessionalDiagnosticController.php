@@ -16,6 +16,30 @@ class ProfessionalDiagnosticController extends Controller
     /**
      * Affiche l'arborescence complète du Diagnostic Professionnel.
      */
+    // public function index()
+    // {
+    //     $questionnaire = Questionnaire::with([
+    //         'versions' => fn($q) => $q->orderBy('created_at', 'desc'),
+    //         'versions.sections.questions.options'
+    //     ])->where('code', 'professional_diagnostic')->firstOrFail();
+
+    //     $activeVersion = $questionnaire->versions->firstWhere('status', 'draft') 
+    //                   ?? $questionnaire->versions->firstWhere('status', 'active') 
+    //                   ?? $questionnaire->versions->first();
+
+    //     // Récupération des options de départements (PRO_1_7_DEPARTMENT) pour alimenter les listes déroulantes de rattachement des communes
+    //     $departmentOptions = QuestionOption::whereHas('question', function ($q) use ($activeVersion) {
+    //         $q->where('code', 'PRO_1_7_DEPARTMENT')
+    //           ->whereHas('section', fn($sec) => $sec->where('questionnaire_version_id', $activeVersion?->id));
+    //     })->get();
+
+    //     return view('admin.professional.index', compact('questionnaire', 'activeVersion', 'departmentOptions'));
+    // }
+
+        /**
+     * Affiche l'arborescence complète du Diagnostic Professionnel.
+     */
+
     public function index()
     {
         $questionnaire = Questionnaire::with([
@@ -29,15 +53,20 @@ class ProfessionalDiagnosticController extends Controller
         $activeVersion = $questionnaire->versions
             ->firstWhere('status', 'active');
 
+        // Priorité : brouillon, active, puis première version disponible.
         $selectedVersion = $draftVersion
             ?? $activeVersion
             ?? $questionnaire->versions->first();
 
-        // Récupération des options de départements (PRO_1_7_DEPARTMENT) pour alimenter les listes déroulantes de rattachement des communes
-        $departmentOptions = QuestionOption::whereHas('question', function ($q) use ($activeVersion) {
-            $q->where('code', 'PRO_1_7_DEPARTMENT')
-              ->whereHas('section', fn($sec) => $sec->where('questionnaire_version_id', $activeVersion?->id));
-        })->get();
+        // Options des départements correspondant à la version affichée.
+        $departmentOptions = $selectedVersion
+            ? QuestionOption::whereHas('question', function ($q) use ($selectedVersion) {
+                $q->where('code', 'PRO_1_7_DEPARTMENT')
+                ->whereHas('section', fn($sec) =>
+                    $sec->where('questionnaire_version_id', $selectedVersion->id)
+                );
+            })->get()
+            : collect();
 
         return view('admin.professional.index', compact(
             'questionnaire',
@@ -47,6 +76,8 @@ class ProfessionalDiagnosticController extends Controller
             'departmentOptions'
         ));
     }
+
+
 
     /**
      * Clone la version actuelle pour travailler sur un nouveau brouillon sans altérer les données soumises.
