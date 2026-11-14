@@ -70,7 +70,7 @@
         </div>
 
         <div class="grid gap-3 md:grid-cols-2">
-            @foreach ($activeVersion->resultRules as $rule)
+           @foreach ($selectedVersion?->resultRules ?? [] as $rule)
                 <div class="space-y-3 rounded-xl border border-border bg-white p-4 shadow-sm">
                     <form action="{{ route('admin.business360.rules.update', $rule) }}" method="POST" class="space-y-3">
                         @csrf
@@ -110,7 +110,7 @@
     </div>
 
     {{-- Sections, Questions d'Évaluation & Ouvertes --}}
-    @foreach ($activeVersion->sections as $section)
+    @foreach ($selectedVersion?->sections ?? [] as $section)
         <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
             <div class="border-b border-border bg-background px-5 py-3">
                 <h3 class="text-sm font-bold text-text">

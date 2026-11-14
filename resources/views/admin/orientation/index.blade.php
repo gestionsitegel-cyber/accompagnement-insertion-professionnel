@@ -81,7 +81,7 @@
     </div>
 
     {{-- Liste des Sections & Questions --}}
-    @foreach ($activeVersion->sections as $section)
+    @foreach ($selectedVersion?->sections ?? [] as $section)
         <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
             <div class="flex items-center justify-between border-b border-border bg-background px-5 py-3">
                 <div>
