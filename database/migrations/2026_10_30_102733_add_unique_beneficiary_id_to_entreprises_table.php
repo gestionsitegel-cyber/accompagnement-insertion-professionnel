@@ -8,19 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('enterprises', function (Blueprint $table) {
+        Schema::table('entreprises', function (Blueprint $table) {
             $table->unique(
                 'beneficiary_id',
-                'enterprises_beneficiary_id_unique'
+                'entreprises_beneficiary_id_unique'
             );
         });
     }
 
     public function down(): void
     {
-        Schema::table('enterprises', function (Blueprint $table) {
+        Schema::table('entreprises', function (Blueprint $table) {
             $table->dropUnique(
-                'enterprises_beneficiary_id_unique'
+                'entreprises_beneficiary_id_unique'
             );
         });
     }
