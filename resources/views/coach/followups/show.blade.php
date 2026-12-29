@@ -74,6 +74,28 @@
             </div>
         </div>
 
+        <div class="mt-5 space-y-4 text-xs">
+            <div class="space-y-2">
+                <h4 class="font-bold uppercase tracking-wider text-text">
+                    Type d'action réalisé
+                </h4>
+
+                <div class="rounded-xl border border-border bg-background p-4 text-text">
+                    {{ $followUp->action_type ?? 'Non renseigné' }}
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h4 class="font-bold uppercase tracking-wider text-text">
+                    Objectif
+                </h4>
+
+                <div class="rounded-xl border border-border bg-background p-4 leading-relaxed text-text whitespace-pre-line">
+                    {{ $followUp->objective ?? 'Non renseigné' }}
+                </div>
+            </div>
+        </div>
+
         <div class="flex justify-end border-t border-border pt-4">
             <button onclick="window.print()" class="rounded-lg border border-border bg-background px-4 py-2 text-xs font-semibold text-text transition hover:border-primary hover:bg-primary-light">
                 Imprimer / Exporter

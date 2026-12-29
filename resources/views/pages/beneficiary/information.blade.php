@@ -207,22 +207,17 @@
                     <div class="grid gap-4 sm:grid-cols-2">
 
                         <div>
-
-                            <label for="phone" class="mb-1.5 block text-sm font-bold text-text">
-                                Téléphone / WhatsApp <span class="text-red-500">*</span>
-                            </label>
-
-                            <input
-                                id="phone"
+                            
+                            <x-phone-input
                                 name="phone"
-                                type="tel"
-                                required
-                                maxlength="30"
-                                autocomplete="tel"
-                                placeholder="Votre numéro de téléphone"
-                                class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
-                            >
-
+                                label="Téléphone / WhatsApp"
+                                label-class="mb-1.5 block text-sm font-bold text-text"
+                                input-class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
+                                placeholder="22901XXXXXXXX"
+                                help=""
+                                :required="true"
+                            />
+                            
                         </div>
 
                         <div>

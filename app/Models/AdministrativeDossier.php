@@ -22,6 +22,18 @@ class AdministrativeDossier extends Model
         self::STATUS_PROCESSED,
     ];
 
+    public const STATUS_LABELS = [
+        self::STATUS_TRANSMITTED => 'Dossier transmis',
+        self::STATUS_UNDER_REVIEW => 'En cours d’examen',
+        self::STATUS_ADDITIONAL_INFORMATION_REQUESTED => 'Informations complémentaires demandées',
+        self::STATUS_PROCESSED => 'Dossier traité',
+    ];
+
+    public function statusLabel(): string
+    {
+        return self::STATUS_LABELS[$this->status] ?? 'Statut inconnu';
+    }
+
     protected $fillable = [
         'journey_id',
         'status',

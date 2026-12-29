@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\RedirectResponse;
+use App\Rules\BeninPhoneNumber;
 
 class ContactController extends Controller
 {
@@ -19,14 +20,17 @@ class ContactController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => [
+                'required',
+                new BeninPhoneNumber(),
+            ],
             'subject' => ['required', 'string', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
         ], [
             'name.required' => 'Veuillez renseigner votre nom.',
             'email.required' => 'Veuillez renseigner votre adresse e-mail.',
             'email.email' => 'Veuillez saisir une adresse e-mail valide.',
-            'phone.max' => 'Le numéro de téléphone est trop long.',
+            // 'phone.max' => 'Le numéro de téléphone est trop long.',
             'subject.required' => 'Veuillez sélectionner un sujet.',
             'message.required' => 'Veuillez écrire votre message.',
             'message.min' => 'Votre message doit contenir au moins 10 caractères.',

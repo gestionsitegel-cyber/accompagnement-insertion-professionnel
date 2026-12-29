@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use App\Models\AdministrativeDossier;
+use App\Rules\BeninPhoneNumber;
 
 class BeneficiaryJourneyController extends Controller
 {
@@ -27,7 +28,10 @@ class BeneficiaryJourneyController extends Controller
         $validated = $request->validate([
             'last_name' => ['required', 'string', 'max:100'],
             'first_name' => ['required', 'string', 'max:150'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => [
+                'required',
+                new BeninPhoneNumber(),
+            ],
             'email' => ['nullable', 'email', 'max:255'],
             'city' => ['nullable', 'string', 'max:255'],
             'need' => ['nullable', 'string', 'max:1000'],
@@ -924,7 +928,10 @@ public function confirmReferenceCopy(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'reference' => ['required', 'string', 'max:30'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => [
+                'required',
+                new BeninPhoneNumber(),
+            ],
         ]);
 
         $beneficiary = Beneficiary::query()
@@ -1085,26 +1092,25 @@ public function confirmReferenceCopy(Request $request): JsonResponse
         return null;
     }
 
-    /**
-     * Retourne l'URL associée au type de parcours.
-     */
-    private function journeyRedirect(Journey $journey): string
-    {
-        return match ($journey->journey_type) {
-            'professional_diagnostic' =>
-                route('diagnostic.professional'),
+/**
+ * Retourne l'URL associée au type de parcours.
+ */
+private function journeyRedirect(Journey $journey): string
+{
+    return match ($journey->journey_type) {
+        'professional_diagnostic' =>
+            route('diagnostic.insertion-professionnelle-2a.show'),
 
-            'primo_entrepreneur' =>
-                route('diagnostic.primo'),
+        'primo_entrepreneur' =>
+            route('diagnostic.porteur-projet.show'),
 
-            'business_360' =>
-                route('diagnostic.entrepreneur360'),
+        'business_360' =>
+            route('diagnostic.entreprise-activite-2c.questionnaire'),
 
-            default =>
-                route('beneficiary.orientation'),
-        };
-    }
-
+        default =>
+            route('orientation'),
+    };
+}
 
     /**
      * Reprend un parcours sélectionné depuis l'espace de suivi.

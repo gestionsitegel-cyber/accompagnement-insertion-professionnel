@@ -10,6 +10,7 @@ use App\Models\QuestionnaireSession;
 use App\Models\QuestionnaireVersion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Rules\BeninPhoneNumber;
 use Illuminate\Support\Str;
 use App\Models\JourneyStep;
 
@@ -81,7 +82,10 @@ class Business360Controller extends Controller
                 'nullable',
                 'in:male,female,other,prefer_not_to_say',
             ],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => [
+                'required',
+                new BeninPhoneNumber(),
+            ],
             'email' => ['nullable', 'email', 'max:255'],
             'commune' => ['nullable', 'string', 'max:255'],
             'department' => ['nullable', 'string', 'max:255'],
@@ -292,6 +296,7 @@ class Business360Controller extends Controller
 
         if (!$questionnaireSession) {
             $questionnaireSession = QuestionnaireSession::create([
+                'beneficiary_id' => $journey->beneficiary_id,
                 'journey_id' => $journey->id,
                 'questionnaire_version_id' => $version->id,
                 'session_token' => (string) Str::uuid(),
@@ -549,6 +554,47 @@ class Business360Controller extends Controller
                             "La question « {$question->label} » est obligatoire.",
                     ]);
                 }
+
+                // Si « Autre » est sélectionné, la précision est obligatoire.
+                $otherSelected = false;
+
+                if ($question->question_type === 'multiple_choice') {
+                    $selectedIds = is_array($answer) ? $answer : [];
+
+                    $otherSelected = $question->options
+                        ->whereIn('id', $selectedIds)
+                        ->contains('code', 'autre');
+
+                } elseif ($question->question_type !== 'textarea') {
+                    $selectedOption = $question->options->firstWhere(
+                        'id',
+                        (int) $answer
+                    );
+
+                    $otherSelected = $selectedOption?->code === 'autre';
+                }
+
+                if ($otherSelected) {
+                    $existingOtherText = $existingAnswers
+                        ->get($question->id)?->value_json['other_text'] ?? '';
+
+                    $otherText = array_key_exists(
+                        $question->id,
+                        $request->input('answers_other', [])
+                    )
+                        ? $request->input("answers_other.{$question->id}")
+                        : $existingOtherText;
+
+                    if (
+                        !is_string($otherText)
+                        || trim($otherText) === ''
+                    ) {
+                        throw ValidationException::withMessages([
+                            "answers_other.{$question->id}" =>
+                                'Veuillez préciser votre réponse lorsque vous sélectionnez « Autre ».',
+                        ]);
+                    }
+                }
             }
         }
 
@@ -605,7 +651,26 @@ class Business360Controller extends Controller
 
                 $options = $question->options->whereIn('id', $optionIds);
 
-                $otherText = $request->input("answers_other.{$questionId}");
+                $otherText = $request->input(
+                    "answers_other.{$questionId}",
+                    $existingAnswers->get($questionId)?->value_json['other_text'] ?? ''
+                );
+
+                if (!is_string($otherText)) {
+                    throw ValidationException::withMessages([
+                        "answers_other.{$questionId}" =>
+                            'Le texte complémentaire doit être une chaîne de caractères.',
+                    ]);
+                }
+
+                $otherText = trim($otherText);
+
+                if (mb_strlen($otherText) > 1000) {
+                    throw ValidationException::withMessages([
+                        "answers_other.{$questionId}" =>
+                            'La précision ne peut pas dépasser 1000 caractères.',
+                    ]);
+                }
 
                 if (is_array($otherText)) {
                     throw ValidationException::withMessages([
@@ -687,6 +752,38 @@ class Business360Controller extends Controller
                 ]);
             }
 
+            $otherText = null;
+
+            if ($option->code === 'autre') {
+                $otherText = $request->input(
+                    "answers_other.{$questionId}",
+                    $existingAnswers->get($questionId)?->value_json['other_text'] ?? ''
+                );
+
+                if (!is_string($otherText)) {
+                    throw ValidationException::withMessages([
+                        "answers_other.{$questionId}" =>
+                            'Le texte complémentaire est invalide.',
+                    ]);
+                }
+
+                $otherText = trim($otherText);
+
+                if (mb_strlen($otherText) > 1000) {
+                    throw ValidationException::withMessages([
+                        "answers_other.{$questionId}" =>
+                            'La précision ne peut pas dépasser 1000 caractères.',
+                    ]);
+                }
+
+                if ($finalSubmission && $otherText === '') {
+                    throw ValidationException::withMessages([
+                        "answers_other.{$questionId}" =>
+                            'Veuillez préciser votre réponse.',
+                    ]);
+                }
+            }
+
             Answer::updateOrCreate(
                 [
                     'questionnaire_session_id' => $questionnaireSession->id,
@@ -696,7 +793,9 @@ class Business360Controller extends Controller
                     'question_option_id' => $option->id,
                     'value' => $option->code,
                     'numeric_value' => $option->numeric_value,
-                    'value_json' => null,
+                    'value_json' => $option->code === 'autre'
+                                    ? ['other_text' => $otherText !== '' ? $otherText : null]
+                                    : null,
                     'answered_at' => now(),
                 ]
             );
@@ -707,7 +806,10 @@ class Business360Controller extends Controller
             'name' => [$finalSubmission ? 'required' : 'nullable', 'string', 'max:255'],
             'responsible_name' => [$finalSubmission ? 'required' : 'nullable', 'string', 'max:255'],
             'responsible_gender' => ['nullable', 'in:male,female,other,prefer_not_to_say'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => [
+                'required',
+                new BeninPhoneNumber(),
+            ],
             'email' => ['nullable', 'email', 'max:255'],
             'commune' => ['nullable', 'string', 'max:255'],
             'department' => ['nullable', 'string', 'max:255'],

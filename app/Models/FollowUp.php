@@ -16,6 +16,8 @@ class FollowUp extends Model
         'journey_id',
         'follow_up_date',
         'subject',
+        'action_type',
+        'objective',
         'observation',
         'progress',
         'difficulties',
@@ -59,3 +61,7 @@ class FollowUp extends Model
         return $this->belongsTo(Journey::class);
     }
 }
+
+
+// Type d'action réalisé 
+// Objectif

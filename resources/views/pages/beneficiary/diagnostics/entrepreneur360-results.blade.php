@@ -106,67 +106,127 @@
     </div>
 
 
-    {{-- =========================================
-         SCORES PAR SECTION
-    ========================================== --}}
 
-    <div class="mb-7">
+{{-- =========================================
+     SCORES PAR SECTION - DIAGRAMME À COURBES
+========================================== --}}
 
-        <div class="mb-4">
+<div class="mb-7">
 
-            <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                Analyse détaillée
-            </p>
+    <div class="mb-4">
+        <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-primary">
+            Analyse détaillée
+        </p>
 
-            <h2 class="text-xl font-extrabold tracking-tight text-text sm:text-2xl">
-                Résultats détaillés par domaine
-            </h2>
+        <h2 class="text-xl font-extrabold tracking-tight text-text sm:text-2xl">
+            Résultats détaillés par domaine
+        </h2>
 
+        <p class="mt-2 text-sm leading-6 text-muted">
+            Visualisez les performances de votre entreprise
+            à travers les différentes dimensions évaluées.
+        </p>
+    </div>
+
+    <div class="rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-6">
+
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h3 class="text-sm font-extrabold text-text">
+                    Évolution des scores par domaine
+                </h3>
+                <p class="mt-1 text-xs text-muted">
+                    Scores exprimés en pourcentage
+                </p>
+            </div>
+
+            <span class="rounded-lg bg-primary-light px-3 py-1.5 text-xs font-bold text-primary-dark">
+                Échelle : 0 à 100 %
+            </span>
         </div>
 
-        <div class="grid gap-3 sm:grid-cols-2">
+        @if ($sectionScores->isNotEmpty())
 
-            @foreach ($sectionScores as $score)
+            @php
+                $chartLabels = $sectionScores->map(
+                    fn ($score) => $score->section?->title ?? $score->score_key
+                )->values();
 
-                <div class="rounded-xl border border-border bg-white p-4 shadow-sm">
+                $chartValues = $sectionScores->map(
+                    fn ($score) => max(0, min(100, (float) $score->percentage))
+                )->values();
+            @endphp
 
-                    <div class="mb-3 flex flex-wrap items-start justify-between gap-2">
+            <div class="relative w-full" style="height: 340px;">
+                <canvas id="business360Chart"
+                    role="img"
+                    aria-label="Diagramme à courbes des scores par domaine du diagnostic Entrepreneur 360°">
+                </canvas>
+            </div>
 
-                        <h3 class="text-sm font-bold leading-5 text-text">
-                            {{ $score->section?->title ?? $score->score_key }}
-                        </h3>
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-5 border-t border-border pt-4">
 
-                        <span class="shrink-0 rounded-lg bg-primary-light px-2.5 py-1 text-xs font-extrabold tabular-nums text-primary-dark">
-                            {{ number_format((float) $score->percentage, 2, ',', ' ') }} %
-                        </span>
+                <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-primary"></span>
+                    <span class="text-xs font-medium text-muted">
+                        Score obtenu
+                    </span>
+                </div>
 
-                    </div>
+                <p class="text-xs text-muted">
+                    Survolez les points pour consulter les scores exacts.
+                </p>
 
-                    <div class="h-2 w-full overflow-hidden rounded-full bg-background">
+            </div>
 
-                        <div
-                            class="h-full rounded-full bg-primary transition-all duration-500"
-                            style="width: {{ max(0, min(100, (float) $score->percentage)) }}%"
-                        ></div>
+        @else
 
-                    </div>
+            <div class="rounded-xl bg-background px-4 py-10 text-center">
+                <p class="text-sm font-medium text-muted">
+                    Aucun score détaillé disponible pour ce diagnostic.
+                </p>
+            </div>
 
-                    <p class="mt-2 text-xs leading-5 text-muted">
-                        Score obtenu :
-                        <span class="font-semibold text-text">
-                            {{ number_format((float) $score->score, 2, ',', ' ') }}
-                            /
-                            {{ number_format((float) $score->max_score, 2, ',', ' ') }}
-                        </span>
-                    </p>
+        @endif
+
+    </div>
+
+    {{-- DÉTAIL DES SCORES --}}
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+
+        @foreach ($sectionScores as $score)
+
+            <div class="rounded-xl border border-border bg-white p-4">
+
+                <div class="flex items-start justify-between gap-3">
+
+                    <h3 class="text-sm font-bold leading-5 text-text">
+                        {{ $score->section?->title ?? $score->score_key }}
+                    </h3>
+
+                    <span class="shrink-0 text-sm font-extrabold tabular-nums text-primary-dark">
+                        {{ number_format((float) $score->percentage, 2, ',', ' ') }} %
+                    </span>
 
                 </div>
 
-            @endforeach
+                <p class="mt-2 text-xs text-muted">
+                    Score obtenu :
+                    <span class="font-semibold text-text">
+                        {{ number_format((float) $score->score, 2, ',', ' ') }}
+                        /
+                        {{ number_format((float) $score->max_score, 2, ',', ' ') }}
+                    </span>
+                </p>
 
-        </div>
+            </div>
+
+        @endforeach
 
     </div>
+
+</div>
+
 
 
     {{-- =========================================
@@ -235,5 +295,138 @@
     </div>
 
 </div>
+
+
+
+
+@if ($sectionScores->isNotEmpty())
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const canvas = document.getElementById('business360Chart');
+
+            if (!canvas || typeof Chart === 'undefined') {
+                return;
+            }
+
+            const labels = {{ Illuminate\Support\Js::from($chartLabels) }};
+            const values = {{ Illuminate\Support\Js::from($chartValues) }};
+
+            new Chart(canvas, {
+                type: 'line',
+
+                data: {
+                    labels: labels,
+
+                    datasets: [{
+                        label: 'Score obtenu',
+                        data: values,
+
+                        borderColor: '#00A8E8',
+                        backgroundColor: 'rgba(0, 168, 232, 0.10)',
+
+                        borderWidth: 3,
+                        tension: 0.35,
+
+                        fill: true,
+
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+
+                        pointBackgroundColor: '#FFFFFF',
+                        pointBorderColor: '#00A8E8',
+                        pointBorderWidth: 3,
+
+                        pointHoverBackgroundColor: '#00A8E8',
+                        pointHoverBorderColor: '#FFFFFF',
+                        pointHoverBorderWidth: 2,
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+
+                        tooltip: {
+                            backgroundColor: '#17212B',
+                            padding: 12,
+                            displayColors: false,
+
+                            callbacks: {
+                                label: function (context) {
+                                    return 'Score : ' +
+                                        context.parsed.y.toFixed(2) + ' %';
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+
+                            ticks: {
+                                stepSize: 20,
+                                callback: function (value) {
+                                    return value + ' %';
+                                },
+
+                                color: '#64748B',
+                                font: {
+                                    size: 11
+                                }
+                            },
+
+                            grid: {
+                                color: '#E5EDF2',
+                            },
+
+                            border: {
+                                display: false
+                            }
+                        },
+
+                        x: {
+                            ticks: {
+                                color: '#64748B',
+                                maxRotation: 45,
+                                minRotation: 0,
+                                autoSkip: false,
+                                font: {
+                                    size: 10
+                                }
+                            },
+
+                            grid: {
+                                display: false
+                            },
+
+                            border: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+
+@endif
+
 
 @endsection

@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\DB;
 class QuestionnaireVersionController extends Controller
 {
     /**
-     * Active une version et désactive les autres versions
-     * du même questionnaire.
+     * Active une version et active également
+     * son questionnaire si celui-ci est inactif.
      */
     public function activate(QuestionnaireVersion $version)
     {
@@ -44,7 +44,7 @@ class QuestionnaireVersionController extends Controller
                 $version->questionnaire_id
             )->lockForUpdate()->get();
 
-            // Désactivation de l'ancienne version active
+            // Désactivation des anciennes versions actives
             QuestionnaireVersion::where(
                 'questionnaire_id',
                 $version->questionnaire_id
@@ -58,11 +58,19 @@ class QuestionnaireVersionController extends Controller
             $version->update([
                 'status' => 'active',
             ]);
+
+            // Activation automatique du questionnaire si nécessaire
+            if ($questionnaire->status !== 'active') {
+                $questionnaire->update([
+                    'status' => 'active',
+                ]);
+            }
         });
 
         return back()->with(
             'success',
-            "La version {$version->version} a été activée avec succès."
+            "La version {$version->version} a été activée avec succès. "
+            . "Le questionnaire est également disponible."
         );
     }
 }

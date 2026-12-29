@@ -216,6 +216,7 @@ public function show(Request $request)
 
         if (!$session) {
             $session = QuestionnaireSession::create([
+                'beneficiary_id' => $journey->beneficiary_id,
                 'journey_id' => $lockedJourney->id,
                 'questionnaire_version_id' => $version->id,
                 'session_token' => (string) Str::uuid(),

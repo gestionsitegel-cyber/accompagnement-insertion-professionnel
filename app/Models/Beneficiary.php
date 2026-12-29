@@ -104,6 +104,19 @@ class Beneficiary extends Model
     }
 
     /**
+     * Commentaires et témoignages du bénéficiaire.
+     */
+    public function feedbacks(): HasMany
+    {
+        return $this->hasMany(Feedback::class);
+    }
+
+    public function preliminaryAppointmentRequests(): HasMany
+    {
+        return $this->hasMany(PreliminaryAppointmentRequest::class);
+    }
+
+    /**
      * Les attributs qui doivent être convertis.
      *
      * @return array<string, string>

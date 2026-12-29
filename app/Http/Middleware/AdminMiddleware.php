@@ -11,6 +11,11 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
+        logger()->info('Diagnostic AdminMiddleware', [
+            'ob_level' => ob_get_level(),
+            'ob_length' => ob_get_length(),
+            'ob_content_hex' => bin2hex(ob_get_contents() ?: ''),
+        ]);
         // Vérifie si l'utilisateur est connecté et possède le rôle 'admin' via la relation
         if (Auth::check() && Auth::user()->roles()->where('code', 'admin')->exists()) {
             return $next($request);

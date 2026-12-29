@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class QuestionnaireSession extends Model
 {
@@ -17,6 +18,7 @@ class QuestionnaireSession extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'beneficiary_id',
         'journey_id',
         'questionnaire_version_id',
         'session_token',
@@ -34,6 +36,7 @@ class QuestionnaireSession extends Model
     protected function casts(): array
     {
         return [
+            'beneficiary_id' => 'integer',
             'journey_id' => 'integer',
             'questionnaire_version_id' => 'integer',
             'started_at' => 'datetime',
@@ -79,6 +82,19 @@ class QuestionnaireSession extends Model
     {
         return $this->hasMany(
             Score::class,
+            'questionnaire_session_id'
+        );
+    }
+
+    public function beneficiary(): BelongsTo
+    {
+        return $this->belongsTo(Beneficiary::class);
+    }
+
+    public function preliminaryAppointmentRequest(): HasOne
+    {
+        return $this->hasOne(
+            PreliminaryAppointmentRequest::class,
             'questionnaire_session_id'
         );
     }

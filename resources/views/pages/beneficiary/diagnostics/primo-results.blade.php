@@ -54,6 +54,84 @@
 
     </div>
 
+
+    {{-- DIAGRAMME DES RÉPONSES --}}
+@php
+    $answers = $result->questionnaireSession
+        ? $result->questionnaireSession
+            ->answers()
+            ->with('question')
+            ->get()
+        : collect();
+
+    $chartAnswers = $answers
+        ->sortBy(fn ($answer) => $answer->question?->order ?? $answer->question_id)
+        ->values()
+        ->map(function ($answer, $index) {
+
+            return [
+                'label' => 'Question ' . ($index + 1),
+                'score' => $answer->numeric_value !== null
+                    ? (float) $answer->numeric_value
+                    : null,
+            ];
+        })
+        ->filter(fn ($answer) => $answer['score'] !== null)
+        ->values();
+@endphp
+
+    <div class="mb-5 rounded-xl border border-border bg-white p-4 shadow-sm sm:p-5">
+
+        <div class="mb-4 border-b border-border pb-3">
+
+            <h2 class="text-base font-extrabold text-text">
+                Profil de vos réponses
+            </h2>
+
+            <p class="mt-1 text-xs leading-5 text-muted">
+                Visualisation de vos réponses aux questions du diagnostic Primo-Entrepreneur.
+            </p>
+
+        </div>
+
+        @if ($chartAnswers->isNotEmpty())
+
+            <div class="relative h-72 w-full sm:h-80">
+                <canvas id="primoAnswersChart"></canvas>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-muted">
+
+                <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-primary"></span>
+                    Réponses enregistrées
+                </div>
+
+                <span>
+                    {{ $chartAnswers->count() }} question(s) représentée(s)
+                </span>
+
+            </div>
+
+        @else
+
+            <div class="rounded-lg bg-background px-4 py-8 text-center">
+
+                <p class="text-sm font-semibold text-text">
+                    Données détaillées indisponibles
+                </p>
+
+                <p class="mt-1 text-xs text-muted">
+                    Les réponses individuelles ne peuvent pas être représentées dans un graphique.
+                </p>
+
+            </div>
+
+        @endif
+
+    </div>
+
+
     {{-- INFORMATIONS DU BÉNÉFICIAIRE --}}
     <div class="mb-5 rounded-xl border border-border bg-white p-4 shadow-sm sm:p-5">
 
@@ -110,6 +188,7 @@
 
     </div>
 
+
     {{-- ORIENTATION ET RECOMMANDATIONS --}}
     <div class="rounded-xl border border-border bg-white p-4 shadow-sm sm:p-5">
 
@@ -140,6 +219,7 @@
 
     </div>
 
+
     {{-- HISTORIQUE --}}
     <div class="mt-5 text-center">
 
@@ -148,6 +228,7 @@
         </p>
 
     </div>
+
 
     {{-- ACCÈS À L'ESPACE DE SUIVI --}}
     <div class="mt-5 flex justify-center">
@@ -164,3 +245,133 @@
 </div>
 
 @endsection
+
+
+{{-- GRAPHIQUE CHART.JS --}}
+@if ($chartAnswers->isNotEmpty())
+
+    @push('scripts')
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                const canvas = document.getElementById('primoAnswersChart');
+
+                if (!canvas || typeof Chart === 'undefined') {
+                    return;
+                }
+
+                const answers = @json($chartAnswers);
+
+                new Chart(canvas, {
+
+                    type: 'line',
+
+                    data: {
+labels: answers.map((answer, index) => 'Q' + (index + 1)),
+
+datasets: [{
+    label: 'Réponses',
+    data: answers.map(answer => answer.score),
+    borderColor: '#00A8E8',
+    backgroundColor: 'rgba(0, 168, 232, 0.10)',
+    borderWidth: 3,
+    pointRadius: 4,
+    tension: 0.35,
+    fill: true
+}]
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        interaction: {
+                            intersect: false,
+                            mode: 'nearest'
+                        },
+
+                        plugins: {
+
+                            legend: {
+                                display: false
+                            },
+
+                            tooltip: {
+
+                                backgroundColor: '#17212B',
+
+                                padding: 12,
+
+                                callbacks: {
+
+                                    title: function (items) {
+
+                                        const answer = answers[items[0].dataIndex];
+
+                                        return answer.label;
+                                    },
+
+                                    label: function (context) {
+
+                                        return 'Réponse : ' + context.parsed.y;
+                                    }
+
+                                }
+
+                            }
+
+                        },
+
+                        scales: {
+
+                            y: {
+
+                                beginAtZero: true,
+
+                                title: {
+                                    display: true,
+                                    text: 'Valeur de réponse'
+                                },
+
+                                grid: {
+                                    color: '#E5EDF2'
+                                }
+
+                            },
+
+                            x: {
+
+                                title: {
+                                    display: true,
+                                    text: 'Questions'
+                                },
+
+                                grid: {
+                                    display: false
+                                },
+
+                                ticks: {
+                                    maxRotation: 0,
+                                    autoSkip: true,
+                                    maxTicksLimit: 14
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                });
+
+            });
+        </script>
+
+    @endpush
+
+@endif

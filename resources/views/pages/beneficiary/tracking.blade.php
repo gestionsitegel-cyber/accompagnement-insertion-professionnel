@@ -61,10 +61,51 @@
 
                 </div>
 
+
+            </div>
+
+            {{-- Donner son avis sur la plateforme --}}
+            <div class="border-t border-border bg-background/60 px-4 py-4 sm:px-5">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
+                    <div>
+                        <h3 class="text-sm font-bold text-text">
+                            Votre avis nous intéresse
+                        </h3>
+
+                        <p class="mt-1 text-xs leading-5 text-muted">
+                            Partagez votre expérience et contribuez à l'amélioration de notre plateforme.
+                        </p>
+                    </div>
+
+                    <a
+                        href="{{ route('beneficiary.feedback.create') }}"
+                        class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-primary bg-white px-5 py-2.5 text-sm font-bold text-primary-dark transition hover:bg-primary-light focus:outline-none focus:ring-4 focus:ring-primary/20 sm:w-auto"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M7 8h10M7 12h6m-9 8 3.5-3H17a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v11a3 3 0 0 0 0 1z"
+                            />
+                        </svg>
+
+                        Donner mon avis
+                    </a>
+
+                </div>
             </div>
         </div>
 
         {{-- Parcours actuel --}}
+
         <section class="mb-9">
 
             <div class="mb-4">

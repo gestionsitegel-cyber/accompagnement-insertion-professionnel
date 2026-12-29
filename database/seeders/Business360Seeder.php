@@ -251,7 +251,7 @@ class Business360Seeder extends Seeder
                                 ['code' => 'digitalisation', 'label' => 'Digitalisation'],
                                 ['code' => 'recherche_financement', 'label' => 'Recherche de financement'],
                                 ['code' => 'developpement_entreprise', 'label' => 'Développement de l’entreprise'],
-                                ['code' => 'autre', 'label' => 'Autre'],
+                                ['code' => 'autre', 'label' => 'Autre (à préciser)'],
                             ],
                         ],
                         [
@@ -269,7 +269,7 @@ class Business360Seeder extends Seeder
                                 ['code' => 'formalisation', 'label' => 'Formalisation administrative'],
                                 ['code' => 'numerique', 'label' => 'Transformation numérique'],
                                 ['code' => 'coaching', 'label' => 'Coaching entrepreneurial'],
-                                ['code' => 'autre', 'label' => 'Autre'],
+                                ['code' => 'autre', 'label' => 'Autre (à préciser)'],
                             ],
                         ],
                     ],

@@ -9,6 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
+@stack('scripts')
 <body class="min-h-full bg-background font-sans text-text antialiased">
 
     <div class="min-h-screen">
@@ -44,6 +45,7 @@
                     Tableau de bord
                 </a>
 
+
                 {{-- Mes bénéficiaires --}}
                 <a href="{{ route('coach.beneficiaries.index') }}"
                    class="{{ request()->routeIs('coach.beneficiaries*') ? 'bg-primary-light text-primary' : 'text-muted hover:bg-background hover:text-text' }} group flex items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-sm font-semibold transition duration-200">
@@ -56,6 +58,24 @@
 
                     Mes Bénéficiaires
                 </a>
+
+
+
+                {{-- Évaluations diagnostiques --}}
+                <a href="{{ route('coach.diagnostics.index') }}"
+                class="{{ request()->routeIs('coach.diagnostics.*') ? 'bg-primary-light text-primary' : 'text-muted hover:bg-background hover:text-text' }} group flex items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-sm font-semibold transition duration-200">
+
+                    <svg class="h-4 w-4 shrink-0 {{ request()->routeIs('coach.diagnostics.*') ? 'text-primary' : 'text-muted group-hover:text-text' }}"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 14l2 2 4-4"/>
+                    </svg>
+
+                    Évaluations diagnostiques
+                </a>
+
+
+                
 
                 {{-- Actions de coaching --}}
                 <a href="{{ route('coach.actions.index') }}"

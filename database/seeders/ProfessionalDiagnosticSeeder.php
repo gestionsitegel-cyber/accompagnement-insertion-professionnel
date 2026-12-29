@@ -266,7 +266,7 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                 ['code' => 'celibataire', 'label' => 'Célibataire'],
                                 ['code' => 'marie', 'label' => 'Marié(e)'],
                                 ['code' => 'en_couple', 'label' => 'En couple'],
-                                ['code' => 'autre', 'label' => 'Autre'],
+                                ['code' => 'autre', 'label' => 'Autre (à préciser)'],
                             ],
                         ],
                         [
@@ -291,6 +291,7 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                 ['code' => 'secondaire', 'label' => 'Secondaire'],
                                 ['code' => 'licence', 'label' => 'Licence'],
                                 ['code' => 'master_doctorat', 'label' => 'Master / Doctorat'],
+                                ['code' => 'autre', 'label' => 'Autre (à préciser)'],
                             ],
                         ],
                         [
@@ -321,6 +322,10 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                     'code' => 'bureautique',
                                     'label' => 'Bonne maîtrise bureautique (Excel, Word, Email, outils web)',
                                 ],
+                                [
+                                    'code' => 'autre',
+                                    'label' => 'Autre (à préciser)',
+                                ],
                             ],
                         ],
                     ],
@@ -350,6 +355,10 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                     'code' => 'reconversion',
                                     'label' => 'En reconversion professionnelle',
                                 ],
+                                [
+                                    'code' => 'autre',
+                                    'label' => 'Autre (à préciser)',
+                                ],
                             ],
                         ],
                         [
@@ -376,6 +385,7 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                 ['code' => 'charge_familiale', 'label' => 'Charge familiale ou garde d’enfants'],
                                 ['code' => 'sante_handicap', 'label' => 'Problème de santé / Handicap'],
                                 ['code' => 'aucune', 'label' => 'Aucune contrainte majeure'],
+                                ['code' => 'autre', 'label' => 'Autre (à préciser)'],
                             ],
                         ],
                         [
@@ -389,6 +399,7 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                 ['code' => 'esprit_equipe', 'label' => 'Esprit d’équipe et bon contact humain'],
                                 ['code' => 'adaptation', 'label' => 'Capacité d’adaptation'],
                                 ['code' => 'organisation', 'label' => 'Organisation et rigueur'],
+                                ['code' => 'autre', 'label' => 'Autre (à préciser)'],
                             ],
                         ],
                     ],
@@ -448,6 +459,10 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                     'code' => 'renforcement_avant_entreprise',
                                     'label' => 'Mettre à niveau mes compétences de base avant de relancer un projet d’entreprise',
                                 ],
+                                [
+                                    'code' => 'autre',
+                                    'label' => 'Autre (à préciser)',
+                                ],
                             ],
                         ],
                         [
@@ -486,6 +501,10 @@ class ProfessionalDiagnosticSeeder extends Seeder
                                 [
                                     'code' => 'education_financiere',
                                     'label' => 'Gestion financière personnelle et éducation financière',
+                                ],
+                                [
+                                    'code' => 'autre',
+                                    'label' => 'Autre (à préciser)',
                                 ],
                             ],
                         ],

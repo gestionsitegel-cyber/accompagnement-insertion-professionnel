@@ -142,15 +142,18 @@ class Journey extends Model
     }
 
     /**
-     * Vérifie si le parcours peut être repris.
+     * Vérifie si le parcours peut être repris par le bénéficiaire.
      */
     public function isResumable(): bool
     {
+        $metadata = $this->metadata ?? [];
+
         return in_array($this->status, [
             self::STATUS_DRAFT,
             self::STATUS_IN_PROGRESS,
             self::STATUS_ABANDONED,
-        ], true);
+        ], true)
+            && ($metadata['orientation_started_by_coach'] ?? false) === true;
     }
 
     /**
@@ -189,6 +192,15 @@ class Journey extends Model
         }
 
         return $this->isResumable();
+    }
+
+
+    /**
+     * Commentaires et témoignages associés au parcours.
+     */
+    public function feedbacks(): HasMany
+    {
+        return $this->hasMany(Feedback::class);
     }
 
     /**

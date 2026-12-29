@@ -403,61 +403,52 @@
 
                                                     @foreach($question->options as $option)
 
-                                                        <label class="{{ $choiceClass }}">
+                                                        @if($option->code === 'autre')
 
-                                                            <input
-                                                                type="checkbox"
-                                                                name="answers[{{ $question->id }}][]"
-                                                                value="{{ $option->id }}"
-                                                                data-question-id="{{ $question->id }}"
-                                                                data-option-code="{{ $option->code }}"
-                                                                class="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary focus:ring-primary"
-                                                                @checked(in_array($option->id, $selectedMultipleIds))
-                                                            >
+                                                            @include('components.questionnaires.other-option', [
+                                                                'question' => $question,
+                                                                'option' => $option,
+                                                                'inputType' => 'checkbox',
+                                                                'inputName' => 'answers[' . $question->id . '][]',
+                                                                'selected' => in_array(
+                                                                    $option->id,
+                                                                    $selectedMultipleIds
+                                                                ),
+                                                                'otherText' => old(
+                                                                    'answers_other.' . $question->id,
+                                                                    $answer?->value_json['other_text'] ?? ''
+                                                                ),
+                                                                'choiceClass' => $choiceClass,
+                                                                'fieldClass' => $fieldClass,
+                                                            ])
 
-                                                            <span class="text-sm leading-5 text-text">
-                                                                {{ $option->label }}
-                                                            </span>
+                                                        @else
 
-                                                        </label>
+                                                            <label class="{{ $choiceClass }}">
+
+                                                                <input
+                                                                    type="checkbox"
+                                                                    name="answers[{{ $question->id }}][]"
+                                                                    value="{{ $option->id }}"
+                                                                    data-question-id="{{ $question->id }}"
+                                                                    data-option-code="{{ $option->code }}"
+                                                                    class="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary focus:ring-primary"
+                                                                    @checked(in_array($option->id, $selectedMultipleIds))
+                                                                >
+
+                                                                <span class="text-sm leading-5 text-text">
+                                                                    {{ $option->label }}
+                                                                </span>
+
+                                                            </label>
+
+                                                        @endif
 
                                                     @endforeach
 
                                                 </div>
-
-
-                                                {{-- Champ complémentaire Autre --}}
-
-                                                @if($hasOtherOption)
-
-                                                    <div
-                                                        id="other-field-{{ $question->id }}"
-                                                        class="{{ $otherSelected ? '' : 'hidden' }} mt-3 rounded-xl border border-primary/15 bg-primary-light/30 p-3"
-                                                    >
-
-                                                        <label
-                                                            for="answers_other_{{ $question->id }}"
-                                                            class="mb-1.5 block text-sm font-semibold text-primary-dark"
-                                                        >
-                                                            Précisez votre réponse :
-                                                        </label>
-
-                                                        <input
-                                                            type="text"
-                                                            id="answers_other_{{ $question->id }}"
-                                                            name="answers_other[{{ $question->id }}]"
-                                                            value="{{ $otherText }}"
-                                                            maxlength="1000"
-                                                            class="{{ $fieldClass }}"
-                                                            placeholder="Précisez ici..."
-                                                        >
-
-                                                    </div>
-
-                                                @endif
-
-
-                                            {{-- QUESTIONS OUVERTES --}}
+                                            
+                                                {{-- QUESTIONS OUVERTES --}}
 
                                             @elseif($question->question_type === 'textarea')
 
@@ -475,35 +466,54 @@
 
                                                 <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
 
+                                                    
                                                     @foreach($question->options as $option)
 
-                                                        <label class="{{ $choiceClass }}">
+                                                        @if($option->code === 'autre')
 
-                                                            <input
-                                                                type="radio"
-                                                                name="answers[{{ $question->id }}]"
-                                                                value="{{ $option->id }}"
-                                                                class="mt-0.5 h-4 w-4 shrink-0 border-border text-primary focus:ring-primary"
-                                                                @checked((string) $selectedOptionId === (string) $option->id)
-                                                            >
+                                                            @include('components.questionnaires.other-option', [
+                                                                'question' => $question,
+                                                                'option' => $option,
+                                                                'inputType' => 'radio',
+                                                                'inputName' => 'answers[' . $question->id . ']',
+                                                                'selected' => (string) $selectedOptionId === (string) $option->id,
+                                                                'otherText' => old(
+                                                                    'answers_other.' . $question->id,
+                                                                    $answer?->value_json['other_text'] ?? ''
+                                                                ),
+                                                                'choiceClass' => $choiceClass,
+                                                            ])
 
-                                                            <span class="text-sm leading-5 text-text">
+                                                        @else
 
-                                                                {{ $option->label }}
+                                                            <label class="{{ $choiceClass }}">
 
-                                                                @if($question->score_enabled && $option->numeric_value !== null)
+                                                                <input
+                                                                    type="radio"
+                                                                    name="answers[{{ $question->id }}]"
+                                                                    value="{{ $option->id }}"
+                                                                    data-question-id="{{ $question->id }}"
+                                                                    data-option-code="{{ $option->code }}"
+                                                                    class="mt-0.5 h-4 w-4 shrink-0 border-border text-primary focus:ring-primary"
+                                                                    @checked((string) $selectedOptionId === (string) $option->id)
+                                                                >
 
-                                                                    <span class="ml-1 text-xs text-muted">
-                                                                        ({{ $option->numeric_value }})
-                                                                    </span>
+                                                                <span class="text-sm leading-5 text-text">
+                                                                    {{ $option->label }}
 
-                                                                @endif
+                                                                    @if($question->score_enabled && $option->numeric_value !== null)
+                                                                        <span class="ml-1 text-xs text-muted">
+                                                                            ({{ $option->numeric_value }})
+                                                                        </span>
+                                                                    @endif
+                                                                </span>
 
-                                                            </span>
+                                                            </label>
 
-                                                        </label>
+                                                        @endif
 
                                                     @endforeach
+
 
                                                 </div>
 
@@ -1318,6 +1328,70 @@ document.addEventListener('DOMContentLoaded', function () {
         updateOtherField();
 
     });
+
+
+
+/*
+ * GESTION DU CHAMP AUTRE
+ */
+
+function updateOtherField(questionId) {
+
+    const inputs = document.querySelectorAll(
+        'input[data-question-id]'
+    );
+
+    const otherInput = Array.from(inputs).find(input =>
+        input.dataset.questionId === String(questionId)
+        && input.dataset.optionCode === 'autre'
+    );
+
+    const otherField = document.getElementById(
+        'other-field-' + questionId
+    );
+
+    if (!otherInput || !otherField) {
+        return;
+    }
+
+    const isSelected = otherInput.checked;
+
+    otherField.classList.toggle('hidden', !isSelected);
+
+    const precisionInput = otherField.querySelector(
+        'input[name^="answers_other"]'
+    );
+
+    if (precisionInput) {
+        precisionInput.required = isSelected;
+
+        if (!isSelected) {
+            precisionInput.value = '';
+        }
+    }
+}
+
+// Initialisation des champs Autre
+document.querySelectorAll('input[data-option-code="autre"]')
+    .forEach(input => {
+        updateOtherField(input.dataset.questionId);
+    });
+
+    // Détection des changements sur les réponses
+    document.addEventListener('change', function(event) {
+
+        const input = event.target;
+
+        if (
+            !input.matches('input[data-question-id]')
+        ) {
+            return;
+        }
+
+        updateOtherField(input.dataset.questionId);
+
+    });
+
 
 
     /*

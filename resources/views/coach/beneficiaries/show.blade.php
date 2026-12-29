@@ -954,6 +954,117 @@
 
     </div>
 
+
+
+
+{{-- ADMINISTRATION DES DIAGNOSTICS --}}
+<div class="space-y-4 rounded-2xl border border-border bg-white p-5 shadow-sm">
+
+    <div>
+        <h3 class="text-sm font-bold text-text">
+            Administrer une évaluation diagnostique
+        </h3>
+        <p class="mt-1 text-[11px] text-muted">
+            Le coach peut administrer individuellement les anciens diagnostics
+            au bénéficiaire et consulter les résultats de chaque évaluation.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+
+        {{-- Diagnostic professionnel --}}
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-primary/20 bg-primary-light/20 p-4">
+
+            <div>
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-white text-primary">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M12 14l9-5-9-5-9 5 9 5z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M5 12v5c4.5 3 9.5 3 14 0v-5"/>
+                    </svg>
+                </div>
+
+                <h4 class="text-sm font-bold text-text">
+                    Diagnostic professionnel
+                </h4>
+
+                <p class="mt-2 text-[11px] leading-5 text-muted">
+                    Évaluer le profil, les compétences, l'expérience et la situation professionnelle du bénéficiaire.
+                </p>
+            </div>
+
+            <a
+                href="{{ route('coach.diagnostics.professional.show', ['beneficiary' => $beneficiary->id]) }}"
+                class="inline-flex items-center justify-center rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-primary-dark"
+            >
+                Administrer le diagnostic
+            </a>
+        </div>
+
+        {{-- Diagnostic Primo-entrepreneur --}}
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-primary/20 bg-primary-light/20 p-4">
+
+            <div>
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-white text-primary">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M12 8v8m-4-4h8"/>
+                        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+                    </svg>
+                </div>
+
+                <h4 class="text-sm font-bold text-text">
+                    Diagnostic Primo-entrepreneur
+                </h4>
+
+                <p class="mt-2 text-[11px] leading-5 text-muted">
+                    Évaluer la préparation, la motivation et la maturité du porteur de projet.
+                </p>
+            </div>
+
+            <a
+                href="{{ route('coach.diagnostics.primo.show', ['beneficiary' => $beneficiary->id]) }}"
+                class="inline-flex items-center justify-center rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-primary-dark"
+            >
+                Administrer le diagnostic
+            </a>
+        </div>
+
+        {{-- Diagnostic Entrepreneur 360 --}}
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-primary/20 bg-primary-light/20 p-4">
+
+            <div>
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-white text-primary">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M3 3v18h18M7 14l4-4 4 4 6-7"/>
+                    </svg>
+                </div>
+
+                <h4 class="text-sm font-bold text-text">
+                    Diagnostic Entrepreneur 360°
+                </h4>
+
+                <p class="mt-2 text-[11px] leading-5 text-muted">
+                    Analyser les différents domaines de fonctionnement et de performance de l'entreprise.
+                </p>
+            </div>
+
+            <a
+                href="{{ route('coach.diagnostics.business360.show', ['beneficiary' => $beneficiary->id]) }}"
+                class="inline-flex items-center justify-center rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-primary-dark"
+            >
+                Administrer le diagnostic
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+
+
     {{-- Historique des suivis et actions --}}
     <div class="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-2">
 
@@ -1059,6 +1170,41 @@
                     <label class="mb-1 block font-semibold text-text">Sujet *</label>
                     <input type="text" name="subject" required placeholder="Ex: Point d'étape plan de financement" class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary">
                 </div>
+                                
+                <div>
+                    <label class="mb-1 block font-semibold text-text">
+                        Type d'action réalisé *
+                    </label>
+
+                    <select
+                        name="action_type"
+                        required
+                        class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary"
+                    >
+                        <option value="">Sélectionner un type d'action</option>
+                        <option value="COACHING">Coaching</option>
+                        <option value="FORMATION">Formation</option>
+                        <option value="ACCOMPAGNEMENT">Accompagnement</option>
+                        <option value="ORIENTATION">Orientation</option>
+                        <option value="SUIVI">Suivi</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="mb-1 block font-semibold text-text">
+                        Objectif *
+                    </label>
+
+                    <textarea
+                        name="objective"
+                        rows="3"
+                        required
+                        maxlength="5000"
+                        placeholder="Précisez l'objectif poursuivi pendant cette intervention..."
+                        class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary"
+                    ></textarea>
+                </div>
+
 
                 <div>
                     <label class="mb-1 block font-semibold text-text">Observation / Progrès</label>
@@ -1080,8 +1226,8 @@
                         <label class="mb-1 block font-semibold text-text">Statut *</label>
                         <select name="status" required class="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-text focus:border-primary focus:ring-1 focus:ring-primary">
                             <option value="completed">Réalisé</option>
-                            <option value="planned">Planifié</option>
-                            <option value="cancelled">Annulé</option>
+                            <!-- <option value="planned">Planifié</option>
+                            <option value="cancelled">Annulé</option> -->
                         </select>
                     </div>
 
@@ -1194,5 +1340,8 @@
             </form>
         </div>
     </div>
+
+
+
 </div>
 @endsection

@@ -64,6 +64,46 @@
                     Orientation
                 </a>
 
+
+                                {{-- Questionnaire 2A – Insertion professionnelle --}}
+                <a href="{{ route('admin.insertion-professionnelle-2a.index') }}"
+                   class="{{ request()->routeIs('admin.insertion-professionnelle-2a.*') ? 'bg-primary-light text-primary' : 'text-muted hover:bg-background hover:text-text' }} group flex items-center gap-3 rounded-lg border border-transparent px-3 py-1.5 text-[13px] font-medium transition duration-200">
+
+                    <svg class="h-4 w-4 shrink-0 {{ request()->routeIs('admin.insertion-professionnelle-2a.*') ? 'text-primary' : 'text-muted group-hover:text-text' }}"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+
+                    2A – Insertion professionnelle
+                </a>
+
+                {{-- Questionnaire 2B – Porteur de projet --}}
+                <a href="{{ route('admin.porteur-projet-2b.index') }}"
+                   class="{{ request()->routeIs('admin.porteur-projet-2b.*') ? 'bg-primary-light text-primary' : 'text-muted hover:bg-background hover:text-text' }} group flex items-center gap-3 rounded-lg border border-transparent px-3 py-1.5 text-[13px] font-medium transition duration-200">
+
+                    <svg class="h-4 w-4 shrink-0 {{ request()->routeIs('admin.porteur-projet-2b.*') ? 'text-primary' : 'text-muted group-hover:text-text' }}"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+
+                    2B – Porteur de projet
+                </a>
+
+                {{-- Questionnaire 2C – Entreprise en activité --}}
+                <a href="{{ route('admin.entreprise-activite-2c.index') }}"
+                   class="{{ request()->routeIs('admin.entreprise-activite-2c.*') ? 'bg-primary-light text-primary' : 'text-muted hover:bg-background hover:text-text' }} group flex items-center gap-3 rounded-lg border border-transparent px-3 py-1.5 text-[13px] font-medium transition duration-200">
+
+                    <svg class="h-4 w-4 shrink-0 {{ request()->routeIs('admin.entreprise-activite-2c.*') ? 'text-primary' : 'text-muted group-hover:text-text' }}"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M3 21h18M5 21V7l8-4v18m-4-14h.01M9 11h.01M9 15h.01M13 11h.01M13 15h.01M17 21v-8h4v8"/>
+                    </svg>
+
+                    2C – Entreprise en activité
+                </a>
+
                 {{-- Professionnel --}}
                 <a href="{{ route('admin.professional.index') }}"
                    class="{{ request()->routeIs('admin.professional*') ? 'bg-primary-light text-primary' : 'text-muted hover:bg-background hover:text-text' }} group flex items-center gap-3 rounded-lg border border-transparent px-3 py-1.5 text-[13px] font-medium transition duration-200">
@@ -137,6 +177,28 @@
 
                     Dossiers Administratifs
                 </a>
+
+
+{{-- Testimonials --}}
+<a href="{{ route('admin.feedbacks.index') }}"
+   class="{{ request()->routeIs('admin.feedbacks*') ? 'bg-primary-light text-primary' : 'text-muted hover:bg-background hover:text-text' }} group flex items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-sm font-semibold transition duration-200">
+
+    <svg class="h-4 w-4 shrink-0 {{ request()->routeIs('admin.feedbacks*') ? 'text-primary' : 'text-muted group-hover:text-text' }}"
+         fill="none"
+         viewBox="0 0 24 24"
+         stroke="currentColor">
+
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 10h8m-8 4h5m-9 7 3.5-3.5A9 9 0 1 1 21 12a9 9 0 0 1-9 9H4z"/>
+    </svg>
+
+    Témoignages
+</a>
+
+
+
 
                 {{-- Coachs --}}
                 <a href="{{ route('admin.coaches.index') }}"

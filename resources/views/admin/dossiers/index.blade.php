@@ -15,10 +15,22 @@
             </div>
 
             <div class="flex w-full flex-col gap-2 sm:flex-row md:w-auto">
-                {{-- Bouton Export CSV --}}
-                <a href="{{ route('admin.dossiers.export', request()->all()) }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-dark">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    Exporter (CSV)
+                {{-- Bouton Export XLSX --}}
+                {{-- Bouton Export XLSX --}}
+                <a
+                    href="{{ route('admin.dossiers.export', request()->only(['status', 'search'])) }}"
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-dark"
+                >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a2 2 0 01.707.293l5.414 5.414a2 2 0 01.293.707V19a2 2 0 01-2 2z"
+                        />
+                    </svg>
+
+                    Exporter (XLSX)
                 </a>
 
                 {{-- Recherche --}}
@@ -111,15 +123,25 @@
                                 </td>
                                 <td class="px-5 py-3">
                                     @php
+                                        $statusLabels = [
+                                            'transmitted' => 'Dossier transmis',
+                                            'under_review' => 'En cours d’examen',
+                                            'additional_information_requested' => 'Informations complémentaires demandées',
+                                            'processed' => 'Dossier traité',
+                                        ];
+
                                         $badgeColors = [
                                             'transmitted' => 'bg-yellow-100 text-yellow-800',
                                             'under_review' => 'bg-blue-100 text-blue-800',
                                             'additional_information_requested' => 'bg-orange-100 text-orange-800',
-                                            'processed' => 'bg-green-100 text-green-800',
+                                            'processed' => 'bg-primary-light text-primary-dark',
                                         ];
+
+                                        $statusLabel = $statusLabels[$dossier->status] ?? 'Statut inconnu';
                                     @endphp
+
                                     <span class="inline-flex rounded-full px-2.5 py-1 font-semibold {{ $badgeColors[$dossier->status] ?? 'bg-background text-muted' }}">
-                                        {{ ucfirst(str_replace('_', ' ', $dossier->status)) }}
+                                        {{ $dossier->statusLabel() }}
                                     </span>
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-3 text-muted">

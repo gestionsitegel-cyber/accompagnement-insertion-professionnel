@@ -278,6 +278,7 @@ class ProfessionalDiagnosticController extends Controller
 
         if (!$questionnaireSession) {
             $questionnaireSession = QuestionnaireSession::create([
+                'beneficiary_id' => $journey->beneficiary_id,
                 'journey_id' => $journey->id,
                 'questionnaire_version_id' => $version->id,
                 'session_token' => (string) Str::uuid(),
