@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
-
+use App\Http\Controllers\ProfileController;
 /*
 |--------------------------------------------------------------------------
 | Contrôleurs — Bénéficiaire
@@ -391,6 +391,14 @@ Route::prefix('admin')
                     ->whereNumber('feedback')
                     ->name('unpublish');
             });
+
+
+        // Profil administrateur
+        Route::get('/profile', [ProfileController::class, 'edit'])
+            ->name('profile.edit');
+
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('profile.update');
 });
 
 
@@ -968,6 +976,12 @@ Route::prefix('coach')
                     ->whereNumber('result')
                     ->name('results');
             });
+        // Profil coach
+        Route::get('/profile', [ProfileController::class, 'edit'])
+            ->name('profile.edit');
+
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('profile.update');
     });
 
 

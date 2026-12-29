@@ -230,13 +230,16 @@
 
             </nav>
 
+            
             {{-- Profil et déconnexion --}}
             <div class="shrink-0 border-t border-border bg-white px-4 py-3">
 
                 <div class="flex items-center justify-between gap-3">
 
-                    <div class="min-w-0">
-                        <p class="truncate text-sm font-bold text-text">
+                    <a href="{{ route('admin.profile.edit') }}"
+                    class="group min-w-0 flex-1 rounded-lg transition hover:bg-background">
+
+                        <p class="truncate text-sm font-bold text-text group-hover:text-primary">
                             {{ Auth::user()->name ?? 'Administrateur' }}
                         </p>
 
@@ -247,7 +250,15 @@
                                 {{ Auth::user()->role ?? 'Admin' }}
                             @endif
                         </p>
-                    </div>
+
+                        <span class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15.232 5.232l3.536 3.536M4 20l4.5-1 11-11a2.5 2.5 0 00-3.536-3.536l-11 11L4 20z"/>
+                            </svg>
+                            Mon profil
+                        </span>
+                    </a>
 
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
@@ -258,7 +269,7 @@
 
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                             </svg>
 
                         </button>
@@ -266,6 +277,7 @@
 
                 </div>
             </div>
+
 
         </aside>
 
